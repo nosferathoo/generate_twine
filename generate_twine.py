@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+from openai import OpenAI
 import argparse
 import sys
 import json
@@ -7,8 +8,7 @@ import os
 import csv
 from collections import defaultdict, deque
 
-import requests
-
+client = OpenAI()  # czyta OPENAI_API_KEY z env
 
 # ============================================================
 #  ULTRA-SKOMPRESOWANE PROMPTY
@@ -809,31 +809,19 @@ def apply_structural_patch(current_twee: str, patch_twee: str) -> str:
 # ============================================================
 
 def request(model: str, prompt: str, print_response: bool = False) -> str:
-    url = "http://localhost:11434/api/generate"
-    payload = {"model": model, "prompt": prompt, "stream": False}
-
     try:
-        r = requests.post(url, json=payload)
+        resp = client.responses.create(
+            model=model,
+            input=prompt,
+        )
     except Exception as e:
-        print(f"ERROR contacting Ollama: {e}", file=sys.stderr)
+        print(f"ERROR contacting OpenAI: {e}", file=sys.stderr)
         return ""
 
-    if r.status_code != 200:
-        print(f"LLM ERROR {r.status_code}: {r.text}", file=sys.stderr)
-        return ""
-
-    try:
-        data = r.json()
-    except Exception:
-        print("Invalid JSON returned.", file=sys.stderr)
-        return ""
-
-    resp = data.get("response", "")
+    text = getattr(resp, "output_text", "") or ""
     if print_response:
-        print(resp)
-        #sys.exit(0)
-    return resp
-
+        print(text)
+    return text
 
 def request_missing_passages(model, description, current, missing, min_passages, print_prompt, print_response):
     prompt = build_fix_prompt(description, current, missing, min_passages)
@@ -1052,22 +1040,12 @@ def main():
 
         print("\n--- Generating initial story ---", file=sys.stderr)
         out_chunks = []
-
-        r = requests.post(
-            "http://localhost:11434/api/generate",
-            json={"model": args.model, "prompt": prompt, "stream": False},
-        )
-        try:
-            data = r.json()
-            story = data.get("response", "")
-        except Exception as e:
-            print(f"Initial generation failed: {e}", file=sys.stderr)
+        
+        story = request(args.model, prompt, args.print_response)
+        if not story.strip():
+            print("Initial generation failed: empty response.", file=sys.stderr)
             sys.exit(1)
-        if args.print_response:
-            print(story)
-            #return
-        with open(args.output, "w", encoding="utf8") as outf:
-            outf.write(story)
+            
         current = story
 
     # === FIX LOOP ====================================================
