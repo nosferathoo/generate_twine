@@ -15,31 +15,9 @@ A full scientific publication describing this method will be released soon.
 
 ---
 
-## Citation
+## Citation (To Appear)
 
-If you use this repository, algorithms, prompts, analysis tools, or experimental results in academic work, please cite:
-
-### BibTeX
-
-```bibtex
-@Article{sym18010113,
-  AUTHOR = {Puchalski, Marcin and Woźna-Szcześniak, Bożena},
-  TITLE = {Symmetry-Aware LLM-Driven Generation and Repair of Interactive Fiction Graphs in Twine/Twee},
-  JOURNAL = {Symmetry},
-  VOLUME = {18},
-  NUMBER = {1},
-  YEAR = {2026},
-  ARTICLE-NUMBER = {113},
-  DOI = {10.3390/sym18010113},
-  URL = {https://www.mdpi.com/2073-8994/18/1/113}
-}
-```
-
-### APA (MDPI style)
-
-Puchalski, M., & Woźna-Szcześniak, B. (2026).  
-*Symmetry-aware LLM-driven generation and repair of interactive fiction graphs in Twine/Twee*.  
-**Symmetry, 18**(1), Article 113. https://doi.org/10.3390/sym18010113
+If you use this repository, algorithm, prompts, analysis tools, or experimental results in academic work, please cite the forthcoming paper (details will be added here).
 
 ---
 
