@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite the following article."
+type: article
+title: "Symmetry-Aware LLM-Driven Generation and Repair of Interactive Fiction Graphs in Twine/Twee"
+authors:
+  - family-names: Puchalski
+    given-names: Marcin
+  - family-names: Woźna-Szcześniak
+    given-names: Bożena
+year: 2026
+journal: Symmetry
+volume: 18
+issue: 1
+article-number: 113
+doi: 10.3390/sym18010113
+url: https://www.mdpi.com/2073-8994/18/1/113
+license: MIT
+repository-code: https://github.com/nosferathoo/generate_twine
+
+preferred-citation:
+  type: article
+  doi: 10.3390/sym18010113
