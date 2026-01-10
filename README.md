@@ -15,9 +15,31 @@ A full scientific publication describing this method will be released soon.
 
 ---
 
-## Citation (To Appear)
+## Citation
 
-If you use this repository, algorithm, prompts, analysis tools, or experimental results in academic work, please cite the forthcoming paper (details will be added here).
+If you use this repository, algorithms, prompts, analysis tools, or experimental results in academic work, please cite:
+
+### BibTeX
+
+```bibtex
+@Article{sym18010113,
+  AUTHOR = {Puchalski, Marcin and Woźna-Szcześniak, Bożena},
+  TITLE = {Symmetry-Aware LLM-Driven Generation and Repair of Interactive Fiction Graphs in Twine/Twee},
+  JOURNAL = {Symmetry},
+  VOLUME = {18},
+  NUMBER = {1},
+  YEAR = {2026},
+  ARTICLE-NUMBER = {113},
+  DOI = {10.3390/sym18010113},
+  URL = {https://www.mdpi.com/2073-8994/18/1/113}
+}
+```
+
+### APA (MDPI style)
+
+Puchalski, M., & Woźna-Szcześniak, B. (2026).  
+*Symmetry-aware LLM-driven generation and repair of interactive fiction graphs in Twine/Twee*.  
+**Symmetry, 18**(1), Article 113. https://doi.org/10.3390/sym18010113
 
 ---
 
@@ -27,7 +49,7 @@ If you use this repository, algorithm, prompts, analysis tools, or experimental 
 **Bożena Woźna-Szcześniak**  
 Faculty of Science and Technology  
 Jan Dlugosz University in Czestochowa  
-Czestochowa, Poland  
+Czestochowa, Poland
 
 ---
 
@@ -37,15 +59,15 @@ This project implements:
 
 - **LLM-based generation** of full Twine/Twee stories.
 - **Automatic narrative-graph analysis**, detecting:
-  - missing passages,
-  - trap cycles (cycles without exits),
-  - non-ending dead-end states,
-  - naming-based state asymmetries,
-  - optional symmetry analysis.
+    - missing passages,
+    - trap cycles (cycles without exits),
+    - non-ending dead-end states,
+    - naming-based state asymmetries,
+    - optional symmetry analysis.
 - **Iterative repair loop**, where:
-  - the LLM generates missing passages,
-  - or produces minimal structural patches fixing cycles, dead-ends, or asymmetry,
-  - until the narrative becomes structurally sound.
+    - the LLM generates missing passages,
+    - or produces minimal structural patches fixing cycles, dead-ends, or asymmetry,
+    - until the narrative becomes structurally sound.
 - **CSV structural logging**, enabling scientific analysis of the convergence process.
 - **Import-ready `.twee` output**, compatible with the Twine editor.
 
@@ -56,7 +78,7 @@ This project implements:
 ### 1. Python
 Python **3.9+** recommended.
 
-### 2. Ollama  
+### 2. Ollama
 Install and run from:  
 https://ollama.com
 
@@ -158,17 +180,17 @@ python3 generate_twine.py -h
 ### `output.twee`
 Final story in valid Twee format.  
 Can be imported and tested using:  
-https://twinery.org  
+https://twinery.org
 
 ### `log.csv`
 A round-by-round structural report including counts of:
-- passages  
-- links  
-- missing passages  
-- endings  
-- cycles  
-- dead-end passages  
-- asymmetries  
+- passages
+- links
+- missing passages
+- endings
+- cycles
+- dead-end passages
+- asymmetries
 
 ---
 
