@@ -1,0 +1,889 @@
+:: StoryStart
+The world ended not with a bang, but with a sigh. A chain of super-eruptions, triggered by a desperate attempt to harness the planet's core, tore the sky asunder. That was a century ago. Now, the sun is a dim memory behind a perpetual shroud of ash. You are a Wanderer, a survivor defined by the dust that cakes your gear and the hard choices you've made. Your past is your own, but your future is a path through the toxic storms. A rumor, a whisper on the foul wind, speaks of Haven-0, an old-world facility said to cleanse the sky. It is a fool's hope, but hope is the only currency left. Clutched in your gloved hand is a charred piece of plasti-film, a map fragment scavenged from a dead courier. It is your key. Three more like it are said to exist, scattered across this blighted earth. An ash storm is brewing on the horizon, a swirling wall of gray death. You need shelter, and you need a next step.
+
+[[Seek refuge with the nomadic convoy->AshWastes-@MetMoth]]
+[[Head for the old comms tower->CommsTowerOutpost]]
+[[Trust no one, travel alone->AshWastes]]
+
+:: AshWastes
+The ash wastes stretch out before you, a desolate sea of gray under a bruised purple sky. The wind howls, whipping stinging particles against your visor. The storm is closing in, its dark tendrils reaching across the plain. There is no cover here, only the certainty of a choking death if you hesitate.
+
+[[Press on toward the distant rock spires->RockSpires]]
+[[Turn back to find another way->StoryStart]]
+
+:: AshWastes-@MetMoth
+A low hum cuts through the storm's roar. A massive land-train, cobbled together from scrap and armored plate, rumbles across the plain. It is followed by a smaller, agile wind-skiff that zips toward you. The skiff slides to a halt, its lone rider, a young woman with goggles pushed up on her forehead, gestures frantically. "The Legion's patrol is near! And the storm! Come on, we have room!" She shouts over the gale, her voice surprisingly clear. This must be a Dustborn Nomad.
+
+[[Accept the Nomad's offer->NomadLandTrain-@MetMoth]]
+[[Decline and go your own way->AshWastes]]
+
+:: NomadLandTrain-@MetMoth
+You climb aboard the skiff, and the Nomad, who introduces herself as Moth, expertly navigates back to the land-train. Inside the main cargo hold, it is warm and loud with the clatter of machinery and the low talk of other travelers. Moth looks at your map fragment with wide eyes. "Haven-0... I've heard stories. The other fragments... the Legion seeks one, the Tech Union guards another. The last... nobody knows."
+
+[[Ask Moth to take you to her people's leaders->NomadElder-@MetMoth]]
+[[Keep to yourself and plan to leave at the next stop->LandTrainHold-@MetMoth]]
+
+:: CommsTowerOutpost
+The comms tower is a skeletal relic against the sky, but its base has been fortified into a small outpost. Figures in patched environmental suits watch you from the ramparts. A voice crackles from a speaker. "State your business, wanderer. Technic Union territory. We don't trade with outsiders." The gate remains firmly shut.
+
+[[Show them the map fragment->CommsTowerGate-@MetLyra]]
+[[Leave quietly and avoid trouble->AshWastes]]
+
+:: CommsTowerGate-@MetLyra
+You hold up the glimmering map fragment. A moment of silence passes before a smaller side door hisses open. A woman with intricate circuitry tattoos snaking up her neck steps out, her eyes sharp and calculating. "An Ashfall map. Interesting. They exiled me for less." She introduces herself as Lyra. "I can help you decipher that, but not here. The Union and I have... disagreements. We need to move."
+
+[[Follow Lyra into the wastes->ScrapRidge-@MetLyra-@WithLyra]]
+[[Refuse her help and go alone->AshWastes]]
+
+:: RockSpires
+The jagged rock spires provide scant shelter from the biting wind. You find a shallow cave, its entrance littered with old bones and debris. As you catch your breath, you notice a glint of metal among the rocks—a small, sealed container.
+
+[[Investigate the container->RockSpiresContainer]]
+[[Ignore it and rest, the storm will pass->RockSpiresStorm]]
+
+:: RockSpiresContainer
+You pry open the rusted container. Inside, nestled beside a broken datapad, is another map fragment. It is different from yours, showing a network of underground tunnels. This must be the second fragment. A low rumble echoes through the cave—not the storm. Something else is here.
+
+[[Grab the fragment and retreat deeper into the cave->DeepCave-@HasMapFragment2]]
+[[Take the fragment and leave the cave immediately->AshWastes-@HasMapFragment2]]
+
+:: RockSpiresStorm
+You huddle against the cold rock, waiting out the storm. The wind screams like a dying animal. Hours pass. When the storm finally abates, the landscape is reshaped. The container you saw is buried under a new dune of ash, lost.
+
+[[Continue the journey->AshWastes]]
+
+:: DeepCave-@HasMapFragment2
+The cave narrows into a tight tunnel that slopes downward. The air grows still and cold. The rumbling grows louder, resolving into the distinct sound of heavy machinery and shouted orders. A faint light glows ahead, revealing a vast underground cavern. Below, a Legion drilling operation is in full swing, focused on a massive sealed door.
+
+[[Try to sneak past the Legion operation->LegionDrillSite-@HasMapFragment2]]
+[[Look for another way around->CaveTunnel-@HasMapFragment2]]
+
+:: NomadElder-@MetMoth
+Moth leads you to a chamber where an old woman sits surrounded by woven tapestries depicting star charts. The Elder studies your fragment. "The Skybreaker. That is where your path leads. A buried city. The Legion already digs there. You will need more than a map to enter. You need a key, or a technomancer."
+
+[[Ask Moth to guide you->NomadCamp-@MetMoth-@WithMoth]]
+[[Ask the Elder for the location of a technomancer->NomadCamp-@MetMoth]]
+
+:: LandTrainHold-@MetMoth
+You stay in the hold, listening to the Nomads talk. They speak of the Steel Legion's growing aggression and a technomancer named Lyra who was cast out from the Union. They say she knows the old codes. The land-train will stop at a trading post soon.
+
+[[Get off at the trading post to find Lyra->DustMarket]]
+[[Stay on the land-train toward the Rock Spires->RockSpires-@MetMoth]]
+
+:: ScrapRidge-@MetLyra-@WithLyra
+Lyra leads you to a high ridge littered with the wreckage of ancient satellites. "The Union thinks I'm a rogue element. They're wrong. I saw the data. Haven-0 is real, but it's a cage as much as a salvation." She points to your fragment. "This is just a location. The other fragments hold the access codes. We need the second one. I know where the Legion is digging."
+
+[[Head for the Legion dig site->LegionOutskirts-@MetLyra-@WithLyra]]
+[[Search for the Nomads who might know another way->AshWastes-@MetLyra-@WithLyra]]
+
+:: LegionDrillSite-@HasMapFragment2
+You hide behind a stack of crates, watching Legion soldiers direct a massive laser drill against the ancient door. Captain Bronn Hale barks orders, his voice echoing in the cavern. "Find the core! I don't care about the collateral damage!" They haven't seen you yet.
+
+[[Create a distraction to slip inside->SkybreakerEntrance-@HasMapFragment2]]
+[[Wait for the door to be breached->SkybreakerEntranceBreach-@HasMapFragment2]]
+
+:: CaveTunnel-@HasMapFragment2
+You find a narrow fissure bypassing the main cavern. It is a tight, dangerous climb down into darkness. You emerge into a silent, dusty corridor lined with dead light panels. This is clearly part of the old facility. The sounds of the Legion are faint and far above.
+
+[[Explore the dark corridor->SkybreakerSublevel1-@HasMapFragment2]]
+
+:: DustMarket
+The trading post is a chaotic mix of stalls and tents set up around a precarious water well. All factions mix here, tension simmering just below the surface. You hear two Legion troopers arguing with a tech-scavenger about the price of a power cell.
+
+[[Inquire about Lyra the technomancer->DustMarketLyra]]
+[[Look for information on the other fragments->DustMarketRumors]]
+
+:: DustMarketLyra
+A scavenger with a mechanical arm points a weld-scarred finger toward a rusted hab-unit on the edge of the market. "She's in there. Doesn't talk to many. You didn't hear it from me." The unit looks abandoned.
+
+[[Approach the hab-unit->ScavengerHab-@MetLyra]]
+[[Avoid potential trouble and leave the market->AshWastes]]
+
+:: SkybreakerSublevel1-@HasMapFragment2
+The air is stale and smells of ozone. Emergency strips on the floor provide a dim glow. A terminal at the end of the hall flickers with weak power. This level seems abandoned, but a low humming vibration comes from deeper within.
+
+[[Attempt to access the terminal->SkybreakerTerminal-@HasMapFragment2]]
+[[Follow the humming sound->SkybreakerCoreApproach-@HasMapFragment2]]
+
+:: SkybreakerTerminal-@HasMapFragment2
+The terminal screen crackles to life, displaying a fragmented login prompt. A string of code scrolls past, too fast to read. A voice, weak and distorted, whispers from a nearby vent. "Who... who is there? Have you come to free me?"
+
+[[Answer the voice->SkybreakerVent-@HasMapFragment2-@MetOrenVale]]
+[[Ignore it and move on->SkybreakerCoreApproach-@HasMapFragment2]]
+
+:: SkybreakerVent-@HasMapFragment2-@MetOrenVale
+The vent cover clatters to the floor. An old man with a wild beard and frantic eyes peers out. "Dr. Oren Vale. Project Lead. They left me here. The Choir, they chant outside the walls. The core is unstable! You must not let the Legion activate it!" He gestures to a maintenance hatch behind him.
+
+[[Follow Dr. Vale into the maintenance shafts->SkybreakerMaintenance-@HasMapFragment2-@MetOrenVale-@WithOrenVale]]
+[[Tell him to stay hidden and continue alone->SkybreakerCoreApproach-@HasMapFragment2-@MetOrenVale]]
+
+:: SkybreakerCoreApproach-@HasMapFragment2
+The humming intensifies into a deep thrum that shakes the floor plates. The corridor opens into a vast chamber dominated by a crystalline core pulsating with blue light. Captain Bronn Hale stands before it, holding a third map fragment. "Wanderer! Just in time to witness our triumph!"
+
+[[Confront Captain Hale->SkybreakerCoreConfront-@HasMapFragment2]]
+[[Try to disable the core from a control panel->SkybreakerCoreControls-@HasMapFragment2]]
+
+:: SkybreakerCoreConfront-@HasMapFragment2
+Hale turns, a cruel smile on his face. "The core will power our new world order. Your fragments will be mine. Stand down, or be removed." His soldiers raise their weapons. The core's light flares dangerously.
+
+[[Attack Hale->Ending-LegionVictory]]
+[[Attempt to reason with him->SkybreakerCoreNegotiation-@HasMapFragment2]]
+
+:: SkybreakerCoreControls-@HasMapFragment2
+You duck behind a console as Hale monologues. The controls are a complex mess of old-world tech. You recall Dr. Vale's warning about instability. One wrong move could cause a catastrophic breach.
+
+[[Attempt a controlled shutdown->SkybreakerCoreShutdown-@HasMapFragment2]]
+[[Trigger an overload to destroy the core->SkybreakerCoreOverload-@HasMapFragment2]]
+
+:: SkybreakerCoreShutdown-@HasMapFragment2
+You input a sequence of commands. The core's pulsing slows, and the light dims to a soft glow. Alarms cut off abruptly. Hale stares in stunned silence. "What have you done?" In the sudden quiet, you hear the faint sound of chanting from the vents. The Ashen Choir is inside.
+
+[[Face the Choir->AshenChoirConfrontation]]
+[[Escape with the dormant core data->SkybreakerExit-@HasMapFragment2-@HasCoreData]]
+
+:: SkybreakerCoreOverload-@HasMapFragment2
+You slam the emergency purge command. The core flashes blindingly white. Hale shouts in alarm. The ground heaves. You have seconds before the entire facility goes critical.
+
+[[Run for the exit->Ending-SkybreakerDestroyed]]
+[[Try to save Dr. Vale->SkybreakerMaintenance-@HasMapFragment2-@MetOrenVale]]
+
+:: AshenChoirConfrontation
+Figures in gray robes emerge from every shadow, their faces hidden by ceramic masks. They do not carry weapons, only urns of sacred ash. "The sky is our sanctum," their leader intones. "You seek to violate it. Be purified."
+
+[[Fight your way through->Ending-AshenPurified]]
+[[Try to convince them of your purpose->AshenChoirNegotiation]]
+
+:: SkybreakerExit-@HasMapFragment2-@HasCoreData
+You burst out into the open air, the data from the core secured. The Skybreaker facility seals itself behind you with a final, deep groan. You have two map fragments and the key to Haven-0's location. The pilgrimage is not over.
+
+[[Begin the journey to the Forbidden Zone->ForbiddenZoneApproach-@HasMapFragment2-@HasCoreData]]
+
+:: ForbiddenZoneApproach-@HasMapFragment2-@HasCoreData
+A wall of swirling, violent storms blocks the path ahead. This is the Forbidden Zone, where the ash falls like black snow and the ground is poisoned. Your sensors scream warnings. This is where Haven-0 is said to lie.
+
+[[Charge forward into the storm->ForbiddenZoneStorm-@HasMapFragment2-@HasCoreData]]
+[[Search for a safer path along the edge->ForbiddenZoneEdge-@HasMapFragment2-@HasCoreData]]
+
+:: ForbiddenZoneStorm-@HasMapFragment2-@HasCoreData
+The storm tears at you, a maelstrom of darkness and howling wind. Visibility is zero. Your suit integrity drops alarmingly. You stumble blindly forward, driven only by the hope that the data is correct.
+
+[[Press on->Haven0Approach-@HasMapFragment2-@HasCoreData]]
+[[Turn back->ForbiddenZoneEdge-@HasMapFragment2-@HasCoreData]]
+
+:: Haven0Approach-@HasMapFragment2-@HasCoreData
+The storm parts as suddenly as it began. Before you rises a seamless arcology of black alloy, untouched by the ash—Haven-0. A single entrance, a circular door, stands at the base of the structure. It is silent. Waiting.
+
+[[Approach the door->Haven0Entrance-@HasMapFragment2-@HasCoreData]]
+
+:: Haven0Entrance-@HasMapFragment2-@HasCoreData
+The door irises open without a sound, revealing a pristine, white corridor. The air is clean. A terminal beside the door activates, displaying a schematic of the atmospheric purifier. A final prompt flashes: "Awaiting Command Authorization."
+
+[[Enter the command to activate the purifier->Ending-Restoration]]
+[[Enter the command to seize control->Ending-Dominion]]
+[[Destroy the terminal->Ending-Nomad]]
+
+:: AshWastes-@HasMapFragment2
+The ash wastes stretch out before you, a desolate sea of gray under a bruised purple sky. The wind howls, whipping stinging particles against your visor. The storm is closing in, its dark tendrils reaching across the plain. There is no cover here, only the certainty of a choking death if you hesitate. The second map fragment feels heavy in your pack, a dangerous secret.
+
+[[Press on toward the distant rock spires->RockSpires-@HasMapFragment2]]
+[[Turn back to find another way->StoryStart]]
+
+:: AshWastes-@MetLyra-@WithLyra
+The ash wastes stretch out before you, a desolate sea of gray under a bruised purple sky. Lyra points toward the horizon, her eyes scanning the toxic haze. "The Legion's dig site is that way, but their patrols are thick. The Nomads know paths even the ash storms can't bury. Their help could get us past the Legion's outer lines." The wind howls, whipping stinging particles against your visor.
+
+[[Head for the Legion dig site->LegionOutskirts-@MetLyra-@WithLyra]]
+[[Search for the Nomad convoy->AshWastes-@MetLyra-@WithLyra-@MetMoth]]
+
+:: AshWastes-@MetLyra-@WithLyra-@MetMoth
+The wind carries the faint sound of chimes and the low hum of engines. A Nomad land-train emerges from the ash haze, its sails billowing. Moth's skiff peels away from the convoy and speeds toward you. She recognizes Lyra immediately. "Ashwitch! The Elder said you might come. The Legion is digging at the old city. We can get you close, but you'll need to go the rest on foot." She looks between you and Lyra, waiting.
+
+[[Accept Moth's guidance->NomadPath-@MetLyra-@WithLyra-@MetMoth-@WithMoth]]
+[[Decline and continue with Lyra alone->LegionOutskirts-@MetLyra-@WithLyra]]
+
+:: AshenChoirNegotiation
+You hold up your hands, showing you mean no harm. "I don't seek to violate the sky. I seek to understand it. To heal the world, not destroy its sanctity." The Choir's leader tilts their head, considering your words. The humming of the core fills the tense silence. "The cleansing is a blasphemy. The ash is our truth. But your words... they are not the Legion's greed. Perhaps there is another way."
+
+[[Offer to show them the core's true purpose->SkybreakerCoreRevelation]]
+[[Use their hesitation to escape->SkybreakerExit-@HasMapFragment2]]
+
+:: DustMarketRumors
+You listen to the chatter of the market. A scavenger claims the Steel Legion found a fragment in a buried pre-cataclysm vault. A water merchant whispers that the Technic Union protects one deep in their main bunker. An old storyteller says the final fragment was taken by the Ashen Choir to a shrine in the high ash fields. All are just rumors, but each points a different direction.
+
+[[Seek the Legion's buried vault->LegionOutskirts]]
+[[Try to gain entry to the Technic Union bunker->UnionBunkerApproach]]
+[[Follow the rumor of the Ashen Choir shrine->HighAshFields]]
+
+:: Ending-AshenPurified
+The Ashen Choir closes in, their chanting a low drone that fills the chamber. They raise their urns, and a cloud of fine gray ash envelops you. It fills your lungs, your eyes, your very being. There is no pain, only a profound stillness as the sacred particles claim you. Your purpose, your hope, it all turns to dust. You become one with the silence, a permanent part of their divine sanctum. The world remains shrouded, as it was meant to be.
+
+:: Ending-Dominion
+You input the command sequence. The terminal flashes red, then a stark, authoritarian symbol replaces the schematic. The purifier hums to life, but its purpose is twisted. Legion soldiers, who followed you through the storm, now march into the control room, securing it under your banner. The skies will clear, but the world will bend to your will. Order is imposed, a new era of dominion born from the ashes.
+
+:: Ending-LegionVictory
+You lunge at Captain Hale, but his soldiers are faster. A stun-baton cracks against your skull, and the world goes black. You awaken in chains, your map fragments gone. The core pulses with violent energy, its light casting Hale's triumphant smile in a harsh blue glow. "A new world requires sacrifice," he says as the energy builds to a crescendo. The last thing you see is the blinding light of the Legion's absolute victory, a world remade through force and fear.
+
+:: Ending-Nomad
+You raise your weapon and smash it into the terminal. The screen shatters in a shower of sparks. The hum of the facility dies instantly, replaced by the howl of the storm outside. Haven-0 is dead, its promise extinguished. No faction will ever wield its power. The world will remain free, wild, and unforgiving. You walk away, leaving the arcology to be buried by the eternal ash, a monument to a hope that was too dangerous to be realized.
+
+:: Ending-Restoration
+You input the final command sequence. The terminal flashes a soft green, and a gentle hum fills the air. The schematic on the screen shows the purifier activating, sending waves of cleansing energy into the atmosphere. Outside, the perpetual gray begins to thin. A patch of blue, the first in a century, appears in the sky above. The machine works as intended, a silent promise of renewal. The long winter of ash is over. A new spring begins.
+
+:: Ending-SkybreakerDestroyed
+The overload command triggers a chain reaction deep within the core. A deafening roar fills the chamber as the crystalline structure fractures, releasing a wave of incandescent energy. The ground heaves, throwing you from your feet. Metal groans and tears as the Skybreaker facility consumes itself in a final, catastrophic release of power. The last thing you see is a wall of blue fire rushing toward you, a fitting pyre for a world's broken dream. The map fragments are lost, and Haven-0 remains a myth buried beneath the ashes of your failure.
+
+:: ForbiddenZoneEdge-@HasMapFragment2-@HasCoreData
+You move cautiously along the edge of the storm, your sensors screaming less urgently here. The ground is treacherous, cracked and unstable, but passable. Through the haze, you spot a series of ancient support columns leading down into a ravine—a possible route through the worst of the zone. The data from the core suggests this path might lead to the arcology.
+
+[[Descend into the ravine->Haven0Approach-@HasMapFragment2-@HasCoreData]]
+[[Push deeper into the storm instead->ForbiddenZoneStorm-@HasMapFragment2-@HasCoreData]]
+
+:: HighAshFields
+The high ash fields are a desolate plateau where the wind has sculpted the dust into towering dunes and deep ravines. The air is thick with fine particles, and a low, mournful chanting echoes across the barren landscape. A solitary structure stands ahead, a shrine built from fused rock and salvaged metal, its entrance shrouded in a perpetual haze of gray. Figures in gray robes move slowly around it, their forms almost ghosts in the gloom.
+
+[[Approach the shrine cautiously->AshenShrine]]
+[[Observe from a distance->HighAshFieldsObservation]]
+
+:: AshenShrine
+You approach the shrine cautiously, the chanting growing louder. The air is thick with the smell of incense and ozone. The shrine is a chaotic mix of old-world debris and religious iconography, all coated in a fine layer of ash. At its center, on a pedestal of fused rock, lies a glimmering map fragment. A robed figure, the leader of the local Ashen Choir, turns to face you. Their ceramic mask is expressionless. "You tread on sacred ground, seeker. The sky's breath is not for the unworthy."
+
+[[Attempt to take the fragment by force->AshenShrineConfrontation]]
+[[Try to reason with the Choir leader->AshenShrineNegotiation]]
+[[Retreat and leave the fragment behind->HighAshFields]]
+
+:: AshenShrineConfrontation
+You make a desperate grab for the fragment. The Choir leader moves with unexpected speed, blocking your path. A low hum fills the air as the other robed figures turn in unison, their chanting shifting to a hostile drone. They raise their hands, and the very ash around you begins to swirl and coalesce into solid, cutting forms. You are surrounded by living dust, a weapon of their faith.
+
+[[Fight through the animated ash->AshenShrineBattle]]
+[[Retreat from the shrine->HighAshFields]]
+
+:: AshenShrineBattle
+The ash swirls around you, hardening into sharp, cutting edges. The Choir's chanting rises to a fever pitch, directing the animated particles like a weapon. You duck and weave, fighting against a storm given purpose and malice. The shrine itself seems to be aiding them, the very ground shifting under your feet. The map fragment glimmers on its pedestal, a taunting prize just out of reach.
+
+[[Press the attack, trying to reach the fragment->AshenShrineFragmentTaken]]
+[[Break through the Choir's line and retreat->HighAshFields]]
+
+:: AshenShrineFragmentTaken
+You fight through the swirling storm of animated ash, the particles cutting into your suit. With a final lunge, you grab the glimmering map fragment from its pedestal. The Choir's chanting turns to a roar of fury. The very ground trembles as the shrine seems to awaken fully. You have what you came for, but the path to escape is now blocked by a wall of furious devotees and living dust.
+
+[[Flee into the surrounding ash fields->HighAshFields-@HasMapFragment3]]
+[[Stand your ground and face the Choir's wrath->AshenShrineLastStand]]
+
+:: AshenShrineLastStand
+You hold the fragment tight, turning to face the closing circle of robed figures. The ash swirls with a life of its own, a vortex of divine wrath. The Choir leader raises their arms, and the shrine itself seems to shudder in response. There is no escape, only the certainty of their judgment. You have defiled their most sacred site, and they will ensure you become a permanent part of it.
+
+[[Accept your fate->Ending-AshenPurified]]
+[[Make a final, desperate stand->Ending-AshenPurified]]
+
+:: AshenShrineNegotiation
+You hold up your hands in a gesture of peace. "I do not come to desecrate. I seek understanding. The sky's breath has shaped us all, but the world suffers beneath it. My goal is not to erase the ash, but to find balance." The Choir leader tilts their head, the ceramic mask reflecting the dim light. The chanting of the other devotees softens to a murmur. "Balance is a concept of the old world, a arrogance that brought the Cataclysm. Yet your words carry a different weight than the Legion's greed. Speak your truth, seeker."
+
+[[Offer to share the knowledge you seek->AshenShrineKnowledge]]
+[[Ask to be judged worthy to take the fragment->AshenShrineJudgment]]
+
+:: AshenShrineJudgment
+The Choir leader steps closer, their mask seeming to peer into your very soul. "Worthiness is not given. It is proven through sacrifice and understanding. To take the fragment is to accept a burden greater than yourself. You must breathe the sacred ash and see the truth we protect." They offer you a small ceramic bowl filled with fine gray powder. "This is the sky's gift. Partake, and we shall see if you are worthy of carrying our fragment."
+
+[[Accept the ash and partake->AshenShrineAshTrial]]
+[[Refuse the trial and leave empty-handed->HighAshFields]]
+
+:: AshenShrineAshTrial
+You take the ceramic bowl, its fine gray powder seeming to shift on its own. The Choir watches in absolute silence. You bring the bowl to your lips and breathe in the sacred ash. The world dissolves into a cascade of visions—the beauty of the falling ash, the peace of the silent world, the divine purpose of the Cataclysm. You understand their truth. The Choir leader nods slowly. "You see. The hope you carry is a ghost. The fragment is yours to bear, a reminder of the sky's will." They place the third map fragment in your hand.
+
+[[Leave the shrine with the fragment->HighAshFields-@HasMapFragment3]]
+[[Remain with the Choir to learn more->Ending-Ashen]]
+
+:: AshenShrineKnowledge
+You speak of the old world's hubris and the beauty you find in the silence. You tell them of Haven-0 not as a means to erase the ash, but as a way to understand the balance that was lost. The Choir leader listens intently, their masked face unreadable. The other devotees have fallen silent. "Your words are not those of a destroyer," the leader says finally. "You seek not dominion, but comprehension. This fragment holds a key to a truth, but it is a dangerous one. We will grant it to you, so that you may see the path clearly." They take the fragment from the pedestal and place it in your hands.
+
+[[Accept the fragment and leave->HighAshFields-@HasMapFragment3]]
+[[Ask to learn more of their ways->Ending-Ashen]]
+
+:: Ending-Ashen
+You remain at the shrine, breathing the sacred ash and listening to the Choir's teachings. Their truth settles upon you, a profound acceptance of the world as it is. The hope for a restored past is a ghost, a chain that binds the soul to a dead era. You relinquish your map fragments to the shrine, offering them to the sky. The purifier of Haven-0 must never awaken. You find peace in the silence, a new devotee to the eternal ash. The world remains shrouded, a divine and perfect sanctum.
+
+:: HighAshFields-@HasMapFragment3
+The high ash fields are a desolate plateau where the wind has sculpted the dust into towering dunes. The third map fragment is secure in your pack, a heavy truth granted by the Choir. Their mournful chanting fades behind you as you move away from the shrine. The path ahead is uncertain, leading back toward the wastes and the final leg of your journey to Haven-0. The air remains thick with fine particles, a constant reminder of the world's shrouded state.
+
+[[Return to the wastes to continue your journey->AshWastes-@HasMapFragment3]]
+[[Head toward the Forbidden Zone->ForbiddenZoneApproach-@HasMapFragment3]]
+
+:: AshWastes-@HasMapFragment3
+The ash wastes stretch out before you, a desolate sea of gray under a bruised purple sky. The wind howls, whipping stinging particles against your visor. The storm is closing in, its dark tendrils reaching across the plain. There is no cover here, only the certainty of a choking death if you hesitate. The third map fragment is a heavy secret in your pack, a key to the final door.
+
+[[Press on toward the distant rock spires->RockSpires-@HasMapFragment3]]
+[[Turn back to find another way->StoryStart]]
+
+:: ForbiddenZoneApproach-@HasMapFragment3
+A wall of swirling, violent storms blocks the path ahead. This is the Forbidden Zone, where the ash falls like black snow and the ground is poisoned. Your sensors scream warnings. This is where Haven-0 is said to lie. The third map fragment confirms the location, its data aligning perfectly with the core's schematics.
+
+[[Charge forward into the storm->ForbiddenZoneStorm-@HasMapFragment3]]
+[[Search for a safer path along the edge->ForbiddenZoneEdge-@HasMapFragment3]]
+
+:: ForbiddenZoneEdge-@HasMapFragment3
+You move cautiously along the edge of the storm, your sensors screaming less urgently here. The ground is treacherous, cracked and unstable, but passable. Through the haze, you spot a series of ancient support columns leading down into a ravine—a possible route through the worst of the zone. The data from the third fragment confirms this path leads to the arcology.
+
+[[Descend into the ravine->Haven0Approach-@HasMapFragment3]]
+[[Push deeper into the storm instead->ForbiddenZoneStorm-@HasMapFragment3]]
+
+:: ForbiddenZoneStorm-@HasMapFragment3
+The storm tears at you, a maelstrom of darkness and howling wind. Visibility is zero. Your suit integrity drops alarmingly. You stumble blindly forward, driven only by the data from the third fragment, which confirms this is the only way. The map feels like a lodestone pulling you toward your goal through the chaos.
+
+[[Press on->Haven0Approach-@HasMapFragment3]]
+[[Turn back->ForbiddenZoneEdge-@HasMapFragment3]]
+
+:: Haven0Approach-@HasMapFragment3
+The storm parts as suddenly as it began. Before you rises a seamless arcology of black alloy, untouched by the ash—Haven-0. A single entrance, a circular door, stands at the base of the structure. It is silent. Waiting. The third map fragment completes the set, its data humming in sync with the facility's latent energy.
+
+[[Approach the door->Haven0Entrance-@HasMapFragment3]]
+
+:: Haven0Entrance-@HasMapFragment3
+The door irises open without a sound, revealing a pristine, white corridor. The air is clean and cool. A terminal beside the door activates, displaying a schematic of the atmospheric purifier. A final prompt flashes: "Awaiting Command Authorization." The three map fragments in your pack hum softly, their combined data granting you full access.
+
+[[Enter the command to activate the purifier->Ending-Restoration]]
+[[Enter the command to seize control->Ending-Dominion]]
+[[Destroy the terminal->Ending-Nomad]]
+
+:: HighAshFieldsObservation
+You find a vantage point behind a ridge of fused rock, observing the Ashen Choir shrine from a distance. The robed figures move in a slow, deliberate procession around the central structure, their chanting a low drone that blends with the wind. The shrine itself is a strange amalgamation of salvaged technology and religious artifacts, all coated in a thick layer of ash. A soft glow emanates from its center, likely the map fragment they guard. A direct approach seems fraught with danger.
+
+[[Approach the shrine cautiously->AshenShrine]]
+[[Leave and search for another way to find a fragment->DustMarketRumors]]
+
+:: LegionOutskirts
+The Legion's outer perimeter is a harsh landscape of trenches, watchtowers, and barbed wire. Armored vehicles rumble along patrol routes, their spotlights cutting through the ash-choked air. The main dig site is visible in the distance, a hive of activity centered on the buried city's entrance. Getting past this security will require either a distraction, stealth, or an ally who knows the blind spots.
+
+[[Create a distraction to draw the patrols away->LegionOutskirtsDistraction]]
+[[Attempt to sneak through the trenches->LegionTrenches]]
+[[Wait for a shift change to find a gap->LegionOutskirtsWait]]
+
+:: LegionOutskirts-@MetLyra-@WithLyra
+The Legion's outer perimeter is a harsh landscape of trenches and watchtowers. Lyra points to a specific watchtower. "Their sensor grid has a gap near Tower Seven. The Nomads use it for smuggling. If we're careful, we can slip through." The main dig site is a hive of activity in the distance, a laser drill visible even from here.
+
+[[Sneak through the sensor gap->LegionTrenches-@MetLyra-@WithLyra]]
+[[Create a diversion to cover your approach->LegionOutskirtsDistraction-@MetLyra-@WithLyra]]
+
+:: LegionOutskirtsDistraction
+You hurl a rock at a distant fuel drum, creating a loud clang that echoes across the barren landscape. A patrol immediately changes course to investigate the noise, their shouts and bootsteps moving away from your position. The gap in their coverage is brief, but it is enough. The path toward the main dig site is clear for a moment.
+
+[[Move toward the dig site->LegionDrillSite]]
+
+:: LegionDrillSite
+The Legion drill site is a cacophony of noise and purpose. A massive laser drill, powered by a roaring generator, is focused on a colossal sealed door of ancient alloy. Soldiers in heavy armor shout orders and move equipment. Captain Bronn Hale stands on a raised platform, overseeing the operation with a grim intensity. "Increase power! I want that door open before the next storm hits!" he barks. The air smells of ozone and sweat.
+
+[[Approach Captain Hale directly->LegionDrillSiteConfrontation]]
+[[Look for a way to bypass the main door->CaveTunnel]]
+
+:: CaveTunnel
+You find a narrow fissure in the cave wall, a tight squeeze that bypasses the main Legion operation. The passage is dark and cramped, but it slopes downward into the silent depths of the old facility. The sounds of drilling and shouted orders fade behind you, replaced by the drip of water and the crunch of dust underfoot. A faint, stale breeze hints at an opening ahead.
+
+[[Follow the tunnel deeper->SkybreakerSublevel1]]
+
+:: LegionDrillSiteConfrontation
+You step into the open, drawing the attention of the soldiers. Captain Hale turns, his eyes narrowing as he recognizes you. "The wanderer with the map. Bold to walk into my operation. Hand over your fragment, and you might live to see the world we build." His hand rests on the sidearm at his hip. The drill whines in the background, its beam focused on the ancient door.
+
+[[Hand over the fragment->LegionDrillSiteFragmentGiven]]
+[[Refuse and stand your ground->LegionDrillSiteStandoff]]
+
+:: LegionDrillSiteFragmentGiven
+You slowly remove the map fragment from your pack and hold it out. Captain Hale snatches it with a gloved hand, a triumphant smirk spreading across his face. "A wise choice. The Legion rewards cooperation." He turns to his soldiers. "Escort our guest to the perimeter. Let them go." You are marched away from the drill site, your hope seemingly extinguished. The door to the old city remains sealed, its secrets now firmly in the Legion's grasp.
+
+[[Return to the wastes->AshWastes]]
+
+:: LegionDrillSiteStandoff
+You stand firm, refusing to surrender the fragment. Captain Hale's smirk vanishes, replaced by cold fury. "Then you will be removed." He signals to his soldiers, who raise their weapons. The laser drill whines louder, its beam biting deeper into the ancient door. The air crackles with imminent violence.
+
+[[Fight the soldiers->Ending-LegionVictory]]
+[[Retreat toward the cave fissure->CaveTunnel]]
+
+:: LegionOutskirtsDistraction-@MetLyra-@WithLyra
+Lyra quickly rigs a small device from scavenged components. "This should give us a few seconds," she whispers, tossing it toward a parked Legion vehicle. The device emits a piercing shriek and a flash of light, drawing shouts and the clatter of armored boots as soldiers rush to investigate the disturbance. The path toward the sensor gap is clear for a critical moment.
+
+[[Move through the gap->LegionTrenches-@MetLyra-@WithLyra]]
+
+:: LegionOutskirtsWait
+You find a shallow depression in the ash and settle in to wait, watching the Legion patrols move with grim precision. The shift change is a chaotic few minutes as tired soldiers are replaced by fresh ones, creating a brief gap in their vigilance. The path toward the main dig site is clear for a moment.
+
+[[Move toward the dig site->LegionDrillSite]]
+
+:: LegionTrenches
+The trenches are a maze of packed earth and reinforced plasteel, reeking of sweat and ozone. The sounds of the main drill site are muffled here, replaced by the distant chatter of soldiers and the hum of generators. You move carefully, keeping low to avoid the occasional spotlight sweeping the area. A narrow service tunnel yawns open in the trench wall ahead, offering a potential route deeper into the facility, bypassing the main entrance.
+
+[[Enter the service tunnel->SkybreakerSublevel1]]
+[[Climb out of the trenches toward the drill site->LegionDrillSite]]
+
+:: LegionTrenches-@MetLyra-@WithLyra
+The trenches are a maze of packed earth and reinforced plasteel, reeking of sweat and ozone. Lyra moves with practiced silence, guiding you through the maze. "Their patrols are predictable," she whispers, pointing out a gap in their sensor coverage. The sounds of the main drill site are muffled here. A narrow service tunnel yawns open in the trench wall ahead, offering a potential route deeper into the facility, bypassing the main entrance and the Legion's heavy presence.
+
+[[Enter the service tunnel->SkybreakerSublevel1-@MetLyra-@WithLyra]]
+[[Climb out of the trenches toward the drill site->LegionDrillSite-@MetLyra-@WithLyra]]
+
+:: LegionDrillSite-@MetLyra-@WithLyra
+The Legion drill site is a cacophony of noise and purpose. Lyra pulls you behind a stack of crates, her eyes scanning the operation. Captain Bronn Hale stands on a raised platform, overseeing the laser drill's assault on the ancient door. "He has a fragment," Lyra whispers, pointing to a glint of plasti-film in Hale's hand. "The third one. We need to get past him to the core." The air smells of ozone and sweat, and the drill's whine is a constant assault on the ears.
+
+[[Create a distraction to slip past the Legion->SkybreakerEntrance-@MetLyra-@WithLyra]]
+[[Look for the service tunnel Lyra mentioned->CaveTunnel-@MetLyra-@WithLyra]]
+
+:: CaveTunnel-@MetLyra-@WithLyra
+Lyra points to a narrow fissure in the cave wall. "This should bypass the main force," she whispers. You squeeze into the tight passage, Lyra close behind. The tunnel is dark and cramped, sloping downward into the silent depths of the old facility. The sounds of drilling and shouted orders fade behind you, replaced by the drip of water and the crunch of dust underfoot. A faint, stale breeze hints at an opening ahead.
+
+[[Follow the tunnel deeper->SkybreakerSublevel1-@MetLyra-@WithLyra]]
+
+:: NomadCamp-@MetMoth
+Moth leads you through the bustling Nomad camp, a vibrant tapestry of colorful tents and wind-driven machinery. The air smells of cooked grains and ozone. She stops before a large tent where the Elder you met earlier is speaking with other Nomads. "The Elder can tell you more about the Skybreaker," Moth says, "but if you seek a technomancer, you'll need to find Lyra. She doesn't travel with us."
+
+[[Ask the Elder about the Skybreaker's location->NomadElder-@MetMoth]]
+[[Ask Moth to take you to find Lyra->LandTrainHold-@MetMoth]]
+
+:: NomadCamp-@MetMoth-@WithMoth
+Moth leads you through the bustling Nomad camp, a vibrant tapestry of colorful tents and wind-driven machinery. The air smells of cooked grains and ozone. She stops before a large tent where the Elder you met earlier is speaking with other Nomads. "The Elder can tell you more about the Skybreaker," Moth says, "but if you seek a technomancer, you'll need to find Lyra. She doesn't travel with us." Moth shifts her weight, ready to follow your lead.
+
+[[Ask the Elder about the Skybreaker's location->NomadElder-@MetMoth-@WithMoth]]
+[[Ask Moth to take you to find Lyra->LandTrainHold-@MetMoth-@WithMoth]]
+
+:: LandTrainHold-@MetMoth-@WithMoth
+The land-train's hold is warm and filled with the low hum of engines and the murmur of Nomad families. Moth stays close to you, her eyes wide with curiosity and a hint of nervous energy. The other travelers give you a respectful distance, their conversations shifting to whispers about the Steel Legion's movements and the exiled technomancer, Lyra. The train slows as it approaches a makeshift trading post built around a precarious water well. Moth looks to you for direction. "We can get off here to look for Lyra, or we can stay on toward the Rock Spires. Your choice."
+
+[[Get off at the trading post to find Lyra->DustMarket-@MetMoth-@WithMoth]]
+[[Stay on the land-train toward the Rock Spires->RockSpires-@MetMoth-@WithMoth]]
+
+:: DustMarket-@MetMoth-@WithMoth
+The trading post is a chaotic mix of stalls and tents set up around a precarious water well. Moth sticks close to your side, her eyes wide as she takes in the mix of factions. Legion troopers argue with a tech-scavenger, while Nomad traders barter loudly. The tension is palpable. Moth tugs on your sleeve. "Lyra... they say she comes here for parts. We should ask around, but carefully. The Legion has ears everywhere."
+
+[[Inquire about Lyra the technomancer->DustMarketLyra-@MetMoth-@WithMoth]]
+[[Look for information on the other fragments->DustMarketRumors-@MetMoth-@WithMoth]]
+
+:: DustMarketLyra-@MetMoth-@WithMoth
+A scavenger with a mechanical arm notices Moth and gives a slight nod. He points a weld-scarred finger toward a rusted hab-unit on the edge of the market. "She's in there. Doesn't talk to many. You didn't hear it from me." The unit looks abandoned and isolated. Moth looks at you, waiting for your decision.
+
+[[Approach the hab-unit->ScavengerHab-@MetLyra-@MetMoth-@WithMoth]]
+[[Avoid potential trouble and leave the market->AshWastes-@MetMoth-@WithMoth]]
+
+:: AshWastes-@MetMoth-@WithMoth
+The ash wastes stretch out before you, a desolate sea of gray under a bruised purple sky. The wind howls, whipping stinging particles against your visor. Moth stands beside you, her eyes scanning the horizon with a practiced ease. "The storm is coming," she says, her voice steady. "We should find cover. The land-train is too far now, but I know a place nearby." She points toward a formation of jagged rocks. "An old hideout. We can wait it out there."
+
+[[Follow Moth to the hideout->RockSpires-@MetMoth-@WithMoth]]
+[[Press on alone toward the spires->RockSpires-@MetMoth]]
+
+:: DustMarketRumors-@MetMoth-@WithMoth
+You listen to the chatter of the market, Moth staying close by your side. A scavenger claims the Steel Legion found a fragment in a buried pre-cataclysm vault. A water merchant whispers that the Technic Union guards another deep in their main bunker. An old storyteller says the final fragment was taken by the Ashen Choir to a shrine in the high ash fields. Moth nods along, her expression serious. "The Elder spoke of the Choir's shrine. It's a dangerous place," she murmurs. All are just rumors, but each points a different direction.
+
+[[Seek the Legion's buried vault->LegionOutskirts-@MetMoth-@WithMoth]]
+[[Try to gain entry to the Technic Union bunker->UnionBunkerApproach-@MetMoth-@WithMoth]]
+[[Follow the rumor of the Ashen Choir shrine->HighAshFields-@MetMoth-@WithMoth]]
+
+:: HighAshFields-@MetMoth-@WithMoth
+The high ash fields are a desolate plateau where the wind has sculpted the dust into towering dunes and deep ravines. Moth shivers beside you, her usual confidence muted by the oppressive silence and the low, mournful chanting that echoes across the barren landscape. "The Choir's shrine," she whispers, pointing to a solitary structure built from fused rock and salvaged metal. "They don't like visitors." Figures in gray robes move slowly around it, their forms almost ghosts in the perpetual haze of gray. The air is thick with fine particles, and the smell of incense is strong even at a distance.
+
+[[Approach the shrine cautiously->AshenShrine-@MetMoth-@WithMoth]]
+[[Observe from a distance->HighAshFieldsObservation-@MetMoth-@WithMoth]]
+
+:: AshenShrine-@MetMoth-@WithMoth
+You approach the shrine cautiously, Moth staying close behind you. The chanting grows louder, a low drone that vibrates in your bones. The air is thick with the smell of incense and ozone. The shrine is a chaotic mix of old-world debris and religious iconography, all coated in a fine layer of ash. At its center, on a pedestal of fused rock, lies a glimmering map fragment. A robed figure, the leader of the local Ashen Choir, turns to face you. Their ceramic mask is expressionless. "You tread on sacred ground, seeker. The sky's breath is not for the unworthy." Moth grips your arm, her fear palpable.
+
+[[Attempt to take the fragment by force->AshenShrineConfrontation-@MetMoth-@WithMoth]]
+[[Try to reason with the Choir leader->AshenShrineNegotiation-@MetMoth-@WithMoth]]
+[[Retreat and leave the fragment behind->HighAshFields-@MetMoth-@WithMoth]]
+
+:: AshenShrineConfrontation-@MetMoth-@WithMoth
+You make a desperate grab for the fragment. The Choir leader moves with unexpected speed, blocking your path. Moth gasps behind you. A low hum fills the air as the other robed figures turn in unison, their chanting shifting to a hostile drone. They raise their hands, and the very ash around you begins to swirl and coalesce into solid, cutting forms. You and Moth are surrounded by living dust, a weapon of their faith.
+
+[[Fight through the animated ash->AshenShrineBattle-@MetMoth-@WithMoth]]
+[[Retreat from the shrine->HighAshFields-@MetMoth-@WithMoth]]
+
+:: AshenShrineBattle-@MetMoth-@WithMoth
+The ash swirls around you and Moth, hardening into sharp, cutting edges. The Choir's chanting rises to a fever pitch, directing the animated particles like a weapon. Moth ducks and weaves beside you, her movements surprisingly agile despite her fear. You fight against a storm given purpose and malice, protecting each other from the worst of the cutting dust. The shrine itself seems to be aiding them, the very ground shifting under your feet. The map fragment glimmers on its pedestal, a taunting prize just out of reach.
+
+[[Press the attack, trying to reach the fragment->AshenShrineFragmentTaken-@MetMoth-@WithMoth]]
+[[Break through the Choir's line and retreat->HighAshFields-@MetMoth-@WithMoth]]
+
+:: AshenShrineFragmentTaken-@MetMoth-@WithMoth
+You fight through the swirling storm of animated ash, the particles cutting into your suit. Moth stays close, her small form a blur of motion. With a final lunge, you grab the glimmering map fragment from its pedestal. The Choir's chanting turns to a roar of fury. The very ground trembles as the shrine seems to awaken fully. Moth's eyes are wide with fear and triumph. You have what you came for, but the path to escape is now blocked by a wall of furious devotees and living dust.
+
+[[Flee into the surrounding ash fields->HighAshFields-@HasMapFragment3-@MetMoth-@WithMoth]]
+[[Stand your ground and face the Choir's wrath->AshenShrineLastStand-@MetMoth-@WithMoth]]
+
+::AshenShrineLastStand-@MetMoth-@WithMoth
+You hold the fragment tight, pulling Moth close. The Choir closes in, their chanting a furious storm. The ash swirls with a life of its own, a vortex of divine wrath. The Choir leader raises their arms, and the shrine itself seems to shudder in response. There is no escape, only the certainty of their judgment. You have defiled their most sacred site, and they will ensure you both become a permanent part of it.
+
+[[Accept your fate->Ending-AshenPurified]]
+[[Make a final, desperate stand->Ending-AshenPurified]]
+
+:: AshenShrineNegotiation-@MetMoth-@WithMoth
+You hold up your hands in a gesture of peace, Moth standing nervously behind you. "I do not come to desecrate. I seek understanding. The sky's breath has shaped us all, but the world suffers beneath it. My goal is not to erase the ash, but to find balance." The Choir leader tilts their head, the ceramic mask reflecting the dim light. The chanting of the other devotees softens to a murmur. "Balance is a concept of the old world, an arrogance that brought the Cataclysm. Yet your words carry a different weight than the Legion's greed. Speak your truth, seeker."
+
+[[Offer to share the knowledge you seek->AshenShrineKnowledge-@MetMoth-@WithMoth]]
+[[Ask to be judged worthy to take the fragment->AshenShrineJudgment-@MetMoth-@WithMoth]]
+
+:: AshenShrineJudgment-@MetMoth-@WithMoth
+The Choir leader steps closer, their mask seeming to peer into your very soul. Moth shrinks back slightly, her hand finding yours. "Worthiness is not given. It is proven through sacrifice and understanding," the leader intones. "To take the fragment is to accept a burden greater than yourself. You must breathe the sacred ash and see the truth we protect." They offer you a small ceramic bowl filled with fine gray powder. "This is the sky's gift. Partake, and we shall see if you are worthy of carrying our fragment."
+
+[[Accept the ash and partake->AshenShrineAshTrial-@MetMoth-@WithMoth]]
+[[Refuse the trial and leave empty-handed->HighAshFields-@MetMoth-@WithMoth]]
+
+:: AshenShrineAshTrial-@MetMoth-@WithMoth
+You take the ceramic bowl, its fine gray powder seeming to shift on its own. The Choir watches in absolute silence. Moth holds your hand tightly as you bring the bowl to your lips and breathe in the sacred ash. The world dissolves into a cascade of visions—the beauty of the falling ash, the peace of the silent world, the divine purpose of the Cataclysm. You understand their truth. The Choir leader nods slowly. "You see. The hope you carry is a ghost. The fragment is yours to bear, a reminder of the sky's will." They place the third map fragment in your hand. Moth looks at you with wide, uncertain eyes.
+
+[[Leave the shrine with the fragment->HighAshFields-@HasMapFragment3-@MetMoth-@WithMoth]]
+[[Remain with the Choir to learn more->Ending-Ashen]]
+
+:: AshenShrineKnowledge-@MetMoth-@WithMoth
+You speak of the old world's hubris and the beauty you find in the silence, Moth standing quietly by your side. You tell them of Haven-0 not as a means to erase the ash, but as a way to understand the balance that was lost. The Choir leader listens intently, their masked face unreadable. The other devotees have fallen silent. "Your words are not those of a destroyer," the leader says finally. "You seek not dominion, but comprehension. This fragment holds a key to a truth, but it is a dangerous one. We will grant it to you, so that you may see the path clearly." They take the fragment from the pedestal and place it in your hands.
+
+[[Accept the fragment and leave->HighAshFields-@HasMapFragment3-@MetMoth-@WithMoth]]
+[[Ask to learn more of their ways->Ending-Ashen]]
+
+:: HighAshFields-@HasMapFragment3-@MetMoth-@WithMoth
+The high ash fields are a desolate plateau where the wind has sculpted the dust into towering dunes. The third map fragment is secure in your pack, a heavy truth granted by the Choir. Their mournful chanting fades behind you as you move away from the shrine. Moth walks beside you, her eyes wide with the memory of the encounter. The path ahead is uncertain, leading back toward the wastes and the final leg of your journey to Haven-0. The air remains thick with fine particles, a constant reminder of the world's shrouded state.
+
+[[Return to the wastes to continue your journey->AshWastes-@HasMapFragment3-@MetMoth-@WithMoth]]
+[[Head toward the Forbidden Zone->ForbiddenZoneApproach-@HasMapFragment3-@MetMoth-@WithMoth]]
+
+:: AshWastes-@HasMapFragment3-@MetMoth-@WithMoth
+The ash wastes stretch out before you, a desolate sea of gray under a bruised purple sky. The wind howls, whipping stinging particles against your visor. The storm is closing in, its dark tendrils reaching across the plain. There is no cover here, only the certainty of a choking death if you hesitate. The third map fragment is a heavy secret in your pack, a key to the final door. Moth stands beside you, her eyes scanning the horizon for a safe path through the coming tempest.
+
+[[Press on toward the distant rock spires->RockSpires-@HasMapFragment3-@MetMoth-@WithMoth]]
+[[Turn back to find another way->StoryStart]]
+
+:: ForbiddenZoneApproach-@HasMapFragment3-@MetMoth-@WithMoth
+A wall of swirling, violent storms blocks the path ahead. This is the Forbidden Zone, where the ash falls like black snow and the ground is poisoned. Your sensors scream warnings. This is where Haven-0 is said to lie. The third map fragment confirms the location, its data aligning perfectly with the core's schematics. Moth stands beside you, her face pale as she watches the storm's fury. "I've never seen anyone come back from in there," she whispers, her voice barely audible over the wind.
+
+[[Charge forward into the storm->ForbiddenZoneStorm-@HasMapFragment3-@MetMoth-@WithMoth]]
+[[Search for a safer path along the edge->ForbiddenZoneEdge-@HasMapFragment3-@MetMoth-@WithMoth]]
+
+::ForbiddenZoneEdge-@HasMapFragment3-@MetMoth-@WithMoth
+You move cautiously along the edge of the storm, your sensors screaming less urgently here. Moth points toward a series of ancient support columns leading down into a ravine. "That old path... the Nomads say it was a supply route. It might get us through the worst of it." The ground is treacherous, cracked and unstable, but passable. The data from the third fragment confirms this path leads to the arcology. The storm rages just beyond the edge, a wall of gray fury.
+
+[[Descend into the ravine->Haven0Approach-@HasMapFragment3-@MetMoth-@WithMoth]]
+[[Push deeper into the storm instead->ForbiddenZoneStorm-@HasMapFragment3-@MetMoth-@WithMoth]]
+
+::ForbiddenZoneStorm-@HasMapFragment3-@MetMoth-@WithMoth
+The storm tears at you, a maelstrom of darkness and howling wind. Visibility is zero. Your suit integrity drops alarmingly. Moth clings to your arm, her small form buffeted by the gale. You stumble blindly forward, driven only by the data from the third fragment, which confirms this is the only way. The map feels like a lodestone pulling you toward your goal through the chaos. Moth's voice is a faint shout against the storm's roar. "I can't see anything!"
+
+[[Press on->Haven0Approach-@HasMapFragment3-@MetMoth-@WithMoth]]
+[[Turn back->ForbiddenZoneEdge-@HasMapFragment3-@MetMoth-@WithMoth]]
+
+::Haven0Approach-@HasMapFragment3-@MetMoth-@WithMoth
+The storm parts as suddenly as it began. Before you rises a seamless arcology of black alloy, untouched by the ash—Haven-0. A single entrance, a circular door, stands at the base of the structure. It is silent. Waiting. The third map fragment completes the set, its data humming in sync with the facility's latent energy. Moth stands beside you, her mouth agape in awe. "It's real," she whispers, her voice full of wonder and fear. "It's really real."
+
+[[Approach the door->Haven0Entrance-@HasMapFragment3-@MetMoth-@WithMoth]]
+
+::Haven0Entrance-@HasMapFragment3-@MetMoth-@WithMoth
+The door irises open without a sound, revealing a pristine, white corridor. The air is clean and cool. A terminal beside the door activates, displaying a schematic of the atmospheric purifier. A final prompt flashes: "Awaiting Command Authorization." The three map fragments in your pack hum softly, their combined data granting you full access. Moth stands beside you, her eyes wide with awe and a hint of fear as she takes in the impossible cleanliness of the place.
+
+[[Enter the command to activate the purifier->Ending-Restoration]]
+[[Enter the command to seize control->Ending-Dominion]]
+[[Destroy the terminal->Ending-Nomad]]
+
+:: HighAshFieldsObservation-@MetMoth-@WithMoth
+You find a vantage point behind a ridge of fused rock, Moth crouching beside you. Together you observe the Ashen Choir shrine from a distance. The robed figures move in a slow, deliberate procession around the central structure, their chanting a low drone that blends with the wind. The shrine itself is a strange amalgamation of salvaged technology and religious artifacts, all coated in a thick layer of ash. A soft glow emanates from its center, likely the map fragment they guard. Moth shivers. "A direct approach is too dangerous," she whispers. "They see everything."
+
+[[Approach the shrine cautiously->AshenShrine-@MetMoth-@WithMoth]]
+[[Leave and search for another way to find a fragment->DustMarketRumors-@MetMoth-@WithMoth]]
+
+:: LegionOutskirts-@MetMoth-@WithMoth
+The Legion's outer perimeter is a harsh landscape of trenches, watchtowers, and barbed wire. Moth points toward a gap in the wire near a unmanned sensor post. "Nomad smugglers use that route," she whispers. "The patrols are thin there during the shift change. We can get through if we're quick." The main dig site is a hive of activity in the distance, a laser drill visible even from here. The air tastes of metal and dust.
+
+[[Sneak through the gap in the wire->LegionTrenches-@MetMoth-@WithMoth]]
+[[Wait for the shift change to create a diversion->LegionOutskirtsDistraction-@MetMoth-@WithMoth]]
+
+:: LegionOutskirtsDistraction-@MetMoth-@WithMoth
+You and Moth huddle behind a rusted vehicle chassis. Moth quickly gathers a few loose rocks and a discarded power cell. "Watch this," she whispers with a grin. She throws the rocks to create a clatter in one direction, then rolls the power cell to spark and flare in another. Shouts erupt from the Legion patrols as they scramble to investigate the twin distractions, their spotlights sweeping away from your position. The path through the sensor gap is clear for a precious few seconds.
+
+[[Move through the gap->LegionTrenches-@MetMoth-@WithMoth]]
+
+:: LegionTrenches-@MetMoth-@WithMoth
+The trenches are a maze of packed earth and reinforced plasteel, reeking of sweat and ozone. Moth moves with practiced silence, guiding you through the maze. "Their patrols are thin here," she whispers, pointing out a gap in their sensor coverage. The sounds of the main drill site are muffled here, replaced by the distant chatter of soldiers and the hum of generators. A narrow service tunnel yawns open in the trench wall ahead, offering a potential route deeper into the facility, bypassing the main entrance and the Legion's heavy presence.
+
+[[Enter the service tunnel->SkybreakerSublevel1-@MetMoth-@WithMoth]]
+[[Climb out of the trenches toward the drill site->LegionDrillSite-@MetMoth-@WithMoth]]
+
+:: LegionDrillSite-@MetMoth-@WithMoth
+The Legion drill site is a cacophony of noise and purpose. Moth pulls you behind a stack of crates, her eyes scanning the operation. Captain Bronn Hale stands on a raised platform, overseeing the laser drill's assault on the ancient door. "He has a fragment," Moth whispers, pointing to a glint of plasti-film in Hale's hand. "The third one. We need to get past him to the core." The air smells of ozone and sweat, and the drill's whine is a constant assault on the ears.
+
+[[Create a distraction to slip past the Legion->SkybreakerEntrance-@MetMoth-@WithMoth]]
+[[Look for the service tunnel Moth mentioned->CaveTunnel-@MetMoth-@WithMoth]]
+
+:: CaveTunnel-@MetMoth-@WithMoth
+Moth points to a narrow fissure in the cave wall. "This should get us past the Legion," she whispers. You squeeze into the tight passage, Moth close behind. The tunnel is dark and cramped, sloping downward into the silent depths of the old facility. The sounds of drilling and shouted orders fade behind you, replaced by the drip of water and the crunch of dust underfoot. A faint, stale breeze hints at an opening ahead.
+
+[[Follow the tunnel deeper->SkybreakerSublevel1-@MetMoth-@WithMoth]]
+
+:: NomadElder-@MetMoth-@WithMoth
+Moth leads you to the Elder's tent, its walls adorned with woven tapestries depicting star charts and ancient routes. The old woman studies your map fragment, her eyes sharp and knowing. "The Skybreaker," she says, her voice like dry leaves. "A buried city of sorrows. The Legion already digs there like carrion birds. You will need more than a map to enter its heart. You need a key, or a technomancer who knows the old codes." She looks from you to Moth, her expression unreadable. "The path is yours to choose, but choose wisely. The storm outside is nothing compared to the storm you court."
+
+:: NomadPath-@MetLyra-@WithLyra-@MetMoth-@WithMoth
+Moth guides you and Lyra along a hidden path through the ash wastes, a route known only to the Nomads. The land-train rumbles in the distance, a decoy to draw Legion patrols away. The path leads through a narrow canyon where the ash falls more lightly, the walls offering shelter from the worst of the wind. Moth points ahead. "The Legion's dig site is just beyond that ridge. We can't take the land-train closer without being seen. From here, you go on foot." She looks at Lyra with a mix of respect and caution. "The Ashwitch knows the way in from here."
+
+[[Continue toward the Legion dig site->LegionOutskirts-@MetLyra-@WithLyra-@MetMoth-@WithMoth]]
+[[Ask Moth to guide you further->LegionOutskirts-@MetLyra-@WithLyra-@MetMoth-@WithMoth]]
+
+:: LegionOutskirts-@MetLyra-@WithLyra-@MetMoth-@WithMoth
+The Legion's outer perimeter is a harsh landscape of trenches, watchtowers, and barbed wire. Lyra scans the defenses with a technomancer's eye, while Moth points out the Nomad smuggling routes. "Their patrols are thick near the main gate," Lyra says, "but their sensor net has a blind spot we can use." Moth nods in agreement, her hand resting on the hilt of her knife. The main dig site is a hive of activity in the distance, the laser drill a constant, whining presence. The path forward requires stealth and precision.
+
+[[Sneak through the sensor blind spot->LegionTrenches-@MetLyra-@WithLyra-@MetMoth-@WithMoth]]
+[[Create a diversion to cover your approach->LegionOutskirtsDistraction-@MetLyra-@WithLyra-@MetMoth-@WithMoth]]
+
+::LegionOutskirtsDistraction-@MetLyra-@WithLyra-@MetMoth-@WithMoth
+Lyra and Moth work together with practiced efficiency. Lyra rigs a small emitter from scavenged components while Moth gathers rocks and a discarded power cell. "On my mark," Lyra whispers. Moth throws the rocks to create a clatter in one direction, then rolls the power cell to spark and flare in another. Simultaneously, Lyra's device emits a piercing shriek. Shouts erupt from the Legion patrols as they scramble to investigate the multiple distractions, their spotlights sweeping away from your position. The path through the sensor blind spot is clear for a critical moment.
+
+[[Move through the blind spot->LegionTrenches-@MetLyra-@WithLyra-@MetMoth-@WithMoth]]
+
+:: LegionTrenches-@MetLyra-@WithLyra-@MetMoth-@WithMoth
+The trenches are a cramped maze of earth and plasteel, the air thick with the smell of sweat and ozone. Lyra moves with silent purpose, her eyes scanning for tech-signatures, while Moth points out the subtle gaps in the patrol patterns she learned from the Nomads. The sounds of the main drill site are a distant rumble here. A narrow service tunnel yawns open in the trench wall ahead, a dark mouth leading into the depths of the old facility, offering a way past the Legion's main force.
+
+[[Enter the service tunnel->SkybreakerSublevel1-@MetLyra-@WithLyra-@MetMoth-@WithMoth]]
+[[Climb out toward the drill site->LegionDrillSite-@MetLyra-@WithLyra-@MetMoth-@WithMoth]]
+
+:: LegionDrillSite-@MetLyra-@WithLyra-@MetMoth-@WithMoth
+The Legion drill site is a cacophony of noise and purpose. Lyra pulls you and Moth behind a stack of crates, her eyes scanning the operation. Captain Bronn Hale stands on a raised platform, overseeing the laser drill's assault on the ancient door. "He has a fragment," Lyra whispers, pointing to a glint of plasti-film in Hale's hand. "The third one. We need to get past him to the core." Moth grips your arm, her face pale at the sight of the Legion's strength. The air smells of ozone and sweat, and the drill's whine is a constant assault on the ears.
+
+[[Create a distraction to slip past the Legion->SkybreakerEntrance-@MetLyra-@WithLyra-@MetMoth-@WithMoth]]
+[[Look for the service tunnel Moth mentioned->CaveTunnel-@MetLyra-@WithLyra-@MetMoth-@WithMoth]]
+
+:: CaveTunnel-@MetLyra-@WithLyra-@MetMoth-@WithMoth
+Moth points to a narrow fissure in the cave wall, barely visible behind a curtain of hanging roots. "This is it," she whispers. "The old service access. The Legion doesn't know about it." You squeeze into the tight passage, Lyra and Moth close behind. The tunnel is dark and cramped, sloping downward into the silent depths of the old facility. The sounds of drilling and shouted orders fade behind you, replaced by the drip of water and the crunch of dust underfoot. A faint, stale breeze, smelling of ancient metal and decay, hints at an opening ahead.
+
+[[Follow the tunnel deeper->SkybreakerSublevel1-@MetLyra-@WithLyra-@MetMoth-@WithMoth]]
+
+:: RockSpires-@HasMapFragment2
+The jagged rock spires provide scant shelter from the biting wind. You find a shallow cave, its entrance littered with old bones and debris. The second map fragment feels heavy in your pack, a dangerous secret that must be protected. A low rumble echoes through the cave—not the storm. Something else is here.
+
+[[Investigate the source of the noise->DeepCave-@HasMapFragment2]]
+[[Leave the cave immediately->AshWastes-@HasMapFragment2]]
+
+:: RockSpires-@HasMapFragment3
+The jagged rock spires provide scant shelter from the biting wind. You find a shallow cave, its entrance littered with old bones and debris. The third map fragment feels heavy in your pack, a dangerous secret that must be protected. A low rumble echoes through the cave—not the storm. Something else is here.
+
+[[Investigate the source of the noise->DeepCave-@HasMapFragment3]]
+[[Leave the cave immediately->AshWastes-@HasMapFragment3]]
+
+:: DeepCave-@HasMapFragment3
+The cave narrows into a tight tunnel that slopes downward. The air grows still and cold. The rumbling grows louder, resolving into the distinct sound of heavy machinery and shouted orders. A faint light glows ahead, revealing a vast underground cavern. Below, a Legion drilling operation is in full swing, focused on a massive sealed door. The third map fragment hums softly in your pack, its energy resonating with the old-world machinery.
+
+[[Try to sneak past the Legion operation->LegionDrillSite-@HasMapFragment3]]
+[[Look for another way around->CaveTunnel-@HasMapFragment3]]
+
+:: CaveTunnel-@HasMapFragment3
+You find a narrow fissure bypassing the main cavern. It is a tight, dangerous climb down into darkness. You emerge into a silent, dusty corridor lined with dead light panels. This is clearly part of the old facility. The sounds of the Legion are faint and far above. The third map fragment hums softly in your pack, its energy resonating with the latent power of this place.
+
+[[Explore the dark corridor->SkybreakerSublevel1-@HasMapFragment3]]
+
+::LegionDrillSite-@HasMapFragment3
+The Legion drill site is a cacophony of noise and purpose. A massive laser drill, powered by a roaring generator, is focused on a colossal sealed door of ancient alloy. Soldiers in heavy armor shout orders and move equipment. Captain Bronn Hale stands on a raised platform, overseeing the operation with a grim intensity. "Increase power! I want that door open before the next storm hits!" he barks. The air smells of ozone and sweat. The third map fragment in your pack hums softly, resonating with the old-world machinery being assaulted.
+
+[[Approach Captain Hale directly->LegionDrillSiteConfrontation-@HasMapFragment3]]
+[[Look for a way to bypass the main door->CaveTunnel-@HasMapFragment3]]
+
+:: LegionDrillSiteConfrontation-@HasMapFragment3
+You step into the open, drawing the attention of the soldiers. Captain Hale turns, his eyes narrowing as he recognizes you. "The wanderer with the map. Bold to walk into my operation." His gaze drops to your pack, as if sensing the fragment within. "Hand over what you carry, and you might live to see the world we build." His hand rests on the sidearm at his hip. The drill whines in the background, its beam focused on the ancient door.
+
+[[Hand over the fragment->LegionDrillSiteFragmentGiven-@HasMapFragment3]]
+[[Refuse and stand your ground->LegionDrillSiteStandoff-@HasMapFragment3]]
+
+:: LegionDrillSiteFragmentGiven-@HasMapFragment3
+You slowly remove the third map fragment from your pack and hold it out. Captain Hale snatches it with a gloved hand, a triumphant smirk spreading across his face. "A wise choice. The Legion rewards cooperation." He turns to his soldiers. "Escort our guest to the perimeter. Let them go." You are marched away from the drill site, your hope seemingly extinguished. The door to the old city remains sealed, its secrets now firmly in the Legion's grasp.
+
+[[Return to the wastes->AshWastes-@HasMapFragment3]]
+
+:: LegionDrillSiteStandoff-@HasMapFragment3
+You stand firm, refusing to surrender the fragment. Captain Hale's smirk vanishes, replaced by cold fury. "Then you will be removed." He signals to his soldiers, who raise their weapons. The laser drill whines louder, its beam biting deeper into the ancient door. The third fragment hums in your pack, a dangerous beacon. The air crackles with imminent violence.
+
+[[Fight the soldiers->Ending-LegionVictory]]
+[[Retreat toward the cave fissure->CaveTunnel-@HasMapFragment3]]
+
+:: RockSpires-@HasMapFragment3-@MetMoth-@WithMoth
+The jagged rock spires provide scant shelter from the biting wind. Moth points to a shallow cave, its entrance littered with old bones and debris. "We can wait out the storm in there," she says. The third map fragment feels heavy in your pack, a dangerous secret that must be protected. A low rumble echoes through the cave—not the storm. Something else is here.
+
+[[Investigate the source of the noise->DeepCave-@HasMapFragment3-@MetMoth-@WithMoth]]
+[[Leave the cave immediately->AshWastes-@HasMapFragment3-@MetMoth-@WithMoth]]
+
+:: DeepCave-@HasMapFragment3-@MetMoth-@WithMoth
+The cave narrows into a tight tunnel that slopes downward. Moth stays close behind you, her breathing shallow in the cold, still air. The rumbling grows louder, resolving into the distinct sound of heavy machinery and shouted orders. A faint light glows ahead, revealing a vast underground cavern. Below, a Legion drilling operation is in full swing, focused on a massive sealed door. The third map fragment hums softly in your pack, its energy resonating with the old-world machinery. Moth grips your arm. "The Legion," she whispers, her voice full of fear. "They're already here."
+
+[[Try to sneak past the Legion operation->LegionDrillSite-@HasMapFragment3-@MetMoth-@WithMoth]]
+[[Look for another way around->CaveTunnel-@HasMapFragment3-@MetMoth-@WithMoth]]
+
+:: CaveTunnel-@HasMapFragment3-@MetMoth-@WithMoth
+You find a narrow fissure bypassing the main cavern. It is a tight, dangerous climb down into darkness. Moth follows close behind, her small form navigating the tight space with practiced ease. You emerge into a silent, dusty corridor lined with dead light panels. This is clearly part of the old facility. The sounds of the Legion are faint and far above. The third map fragment hums softly in your pack, its energy resonating with the latent power of this place. Moth looks around, her eyes wide with wonder and fear.
+
+[[Explore the dark corridor->SkybreakerSublevel1-@HasMapFragment3-@MetMoth-@WithMoth]]
+
+::LegionDrillSite-@HasMapFragment3-@MetMoth-@WithMoth
+The Legion drill site is a cacophony of noise and purpose. Moth pulls you behind a stack of crates, her eyes wide with fear at the sight of the Legion's strength. Captain Bronn Hale stands on a raised platform, overseeing the laser drill's assault on the ancient door. "He has a fragment," Moth whispers, pointing to a glint of plasti-film in Hale's hand. "The third one. We need to get past him to the core." The third map fragment hums softly in your pack, resonating with the old-world machinery being assaulted. The air smells of ozone and sweat, and the drill's whine is a constant assault on the ears.
+
+[[Create a distraction to slip past the Legion->SkybreakerEntrance-@HasMapFragment3-@MetMoth-@WithMoth]]
+[[Look for the service tunnel Moth mentioned->CaveTunnel-@HasMapFragment3-@MetMoth-@WithMoth]]
+
+:: RockSpires-@MetMoth
+The jagged rock spires provide scant shelter from the biting wind. Moth points to a shallow cave, its entrance littered with old bones and debris. "We can wait out the storm in there," she says, her voice steady despite the howling gale. The storm is closing in, a wall of gray death on the horizon. The cave offers the only real protection for miles.
+
+[[Enter the cave->RockSpiresContainer-@MetMoth]]
+[[Stay outside and keep watch->RockSpiresStorm-@MetMoth]]
+
+:: RockSpires-@MetMoth-@WithMoth
+The jagged rock spires provide scant shelter from the biting wind. Moth points to a shallow cave, its entrance littered with old bones and debris. "We can wait out the storm in there," she says, her voice steady despite the howling gale. The storm is closing in, a wall of gray death on the horizon. The cave offers the only real protection for miles.
+
+[[Enter the cave->RockSpiresContainer-@MetMoth-@WithMoth]]
+[[Stay outside and keep watch->RockSpiresStorm-@MetMoth-@WithMoth]]
+
+:: RockSpiresContainer-@MetMoth
+The shallow cave offers shelter from the howling wind. Moth brushes dust from a glint of metal among the rocks—a small, sealed container. "Look at this," she says, her voice echoing softly in the confined space. "Old-world salvage. Could be anything in there." She steps back, letting you decide. The container is rusted shut, its origins a mystery. The storm rages outside, a constant reminder of the world's fury.
+
+[[Investigate the container->RockSpiresContainer-@MetMoth-Container]]
+[[Ignore it and rest, the storm will pass->RockSpiresStorm-@MetMoth]]
+
+:: RockSpiresContainer-@MetMoth-Container
+You pry open the rusted container. Inside, nestled beside a broken datapad, is another map fragment. It is different from yours, showing a network of underground tunnels. This must be the second fragment. Moth gasps, her eyes wide. "Another piece of the map..." A low rumble echoes through the cave—not the storm. Something else is here.
+
+[[Grab the fragment and retreat deeper into the cave->DeepCave-@HasMapFragment2-@MetMoth]]
+[[Take the fragment and leave the cave immediately->AshWastes-@HasMapFragment2-@MetMoth]]
+
+:: RockSpiresStorm-@MetMoth
+You and Moth huddle against the cold rock, waiting out the storm. The wind screams like a dying animal. Hours pass. When the storm finally abates, the landscape is reshaped. The container you saw is buried under a new dune of ash, lost. Moth shakes her head. "A shame. Could have been something good in there."
+
+[[Continue the journey->AshWastes-@MetMoth]]
+
+:: RockSpiresContainer-@MetMoth-@WithMoth
+The shallow cave offers shelter from the howling wind. Moth brushes dust from a glint of metal among the rocks—a small, sealed container. "Look at this," she says, her voice echoing softly in the confined space. "Old-world salvage. Could be anything in there." She steps back, letting you decide. The container is rusted shut, its origins a mystery. The storm rages outside, a constant reminder of the world's fury.
+
+[[Investigate the container->RockSpiresContainer-@MetMoth-@WithMoth-Container]]
+[[Ignore it and rest, the storm will pass->RockSpiresStorm-@MetMoth-@WithMoth]]
+
+:: RockSpiresContainer-@MetMoth-@WithMoth-Container
+You pry open the rusted container. Inside, nestled beside a broken datapad, is another map fragment. It is different from yours, showing a network of underground tunnels. This must be the second fragment. Moth gasps, her eyes wide. "Another piece of the map..." A low rumble echoes through the cave—not the storm. Something else is here.
+
+[[Grab the fragment and retreat deeper into the cave->DeepCave-@HasMapFragment2-@MetMoth-@WithMoth]]
+[[Take the fragment and leave the cave immediately->AshWastes-@HasMapFragment2-@MetMoth-@WithMoth]]
+
+:: RockSpiresStorm-@MetMoth-@WithMoth
+You and Moth huddle against the cold rock, waiting out the storm. The wind screams like a dying animal. Hours pass. When the storm finally abates, the landscape is reshaped. The container you saw is buried under a new dune of ash, lost. Moth shakes her head. "A shame. Could have been something good in there."
+
+[[Continue the journey->AshWastes-@MetMoth-@WithMoth]]
+
+:: AshWastes-@HasMapFragment2-@MetMoth
+The ash wastes stretch out before you, a desolate sea of gray under a bruised purple sky. The wind howls, whipping stinging particles against your visor. The storm is closing in, its dark tendrils reaching across the plain. There is no cover here, only the certainty of a choking death if you hesitate. The second map fragment feels heavy in your pack, a dangerous secret. Moth stands beside you, her eyes scanning the horizon for a safe path through the coming tempest.
+
+[[Press on toward the distant rock spires->RockSpires-@HasMapFragment2-@MetMoth]]
+[[Turn back to find another way->StoryStart]]
+
+:: AshWastes-@HasMapFragment2-@MetMoth-@WithMoth
+The ash wastes stretch out before you, a desolate sea of gray under a bruised purple sky. The wind howls, whipping stinging particles against your visor. The storm is closing in, its dark tendrils reaching across the plain. There is no cover here, only the certainty of a choking death if you hesitate. The second map fragment feels heavy in your pack, a dangerous secret. Moth stands beside you, her eyes scanning the horizon for a safe path through the coming tempest.
+
+[[Press on toward the distant rock spires->RockSpires-@HasMapFragment2-@MetMoth-@WithMoth]]
+[[Turn back to find another way->StoryStart]]
+
+:: DeepCave-@HasMapFragment2-@MetMoth
+The cave narrows into a tight tunnel that slopes downward. Moth stays close behind you, her breathing shallow in the cold, still air. The rumbling grows louder, resolving into the distinct sound of heavy machinery and shouted orders. A faint light glows ahead, revealing a vast underground cavern. Below, a Legion drilling operation is in full swing, focused on a massive sealed door. The second map fragment feels heavy in your pack, a dangerous secret. Moth grips your arm. "The Legion," she whispers, her voice full of fear. "They're already here."
+
+[[Try to sneak past the Legion operation->LegionDrillSite-@HasMapFragment2-@MetMoth]]
+[[Look for another way around->CaveTunnel-@HasMapFragment2-@MetMoth]]
+
+:: CaveTunnel-@HasMapFragment2-@MetMoth
+You find a narrow fissure bypassing the main cavern. It is a tight, dangerous climb down into darkness. Moth follows close behind, her small form navigating the tight space with practiced ease. You emerge into a silent, dusty corridor lined with dead light panels. This is clearly part of the old facility. The sounds of the Legion are faint and far above. The second map fragment feels heavy in your pack, a dangerous secret. Moth looks around, her eyes wide with wonder and fear.
+
+[[Explore the dark corridor->SkybreakerSublevel1-@HasMapFragment2-@MetMoth]]
+
+:: DeepCave-@HasMapFragment2-@MetMoth-@WithMoth
+The cave narrows into a tight tunnel that slopes downward. Moth stays close behind you, her breathing shallow in the cold, still air. The rumbling grows louder, resolving into the distinct sound of heavy machinery and shouted orders. A faint light glows ahead, revealing a vast underground cavern. Below, a Legion drilling operation is in full swing, focused on a massive sealed door. The second map fragment feels heavy in your pack, a dangerous secret. Moth grips your arm. "The Legion," she whispers, her voice full of fear. "They're already here."
+
+[[Try to sneak past the Legion operation->LegionDrillSite-@HasMapFragment2-@MetMoth-@WithMoth]]
+[[Look for another way around->CaveTunnel-@HasMapFragment2-@MetMoth-@WithMoth]]
+
+:: CaveTunnel-@HasMapFragment2-@MetMoth-@WithMoth
+You find a narrow fissure bypassing the main cavern. It is a tight, dangerous climb down into darkness. Moth follows close behind, her small form navigating the tight space with practiced ease. You emerge into a silent, dusty corridor lined with dead light panels. This is clearly part of the old facility. The sounds of the Legion are faint and far above. The second map fragment feels heavy in your pack, a dangerous secret. Moth looks around, her eyes wide with wonder and fear.
+
+[[Explore the dark corridor->SkybreakerSublevel1-@HasMapFragment2-@MetMoth-@WithMoth]]
+
+::LegionDrillSite-@HasMapFragment2-@MetMoth
+The Legion drill site is a cacophony of noise and purpose. Moth pulls you behind a stack of crates, her eyes wide with fear at the sight of the Legion's strength. Captain Bronn Hale stands on a raised platform, overseeing the laser drill's assault on the ancient door. "He wants what you have," Moth whispers, her voice trembling. The second map fragment feels heavy in your pack, a dangerous beacon. The air smells of ozone and sweat, and the drill's whine is a constant assault on the ears.
+
+[[Create a distraction to slip past the Legion->SkybreakerEntrance-@HasMapFragment2-@MetMoth]]
+[[Look for another way around->CaveTunnel-@HasMapFragment2-@MetMoth]]
+
+::LegionDrillSite-@HasMapFragment2-@MetMoth-@WithMoth
+The Legion drill site is a cacophony of noise and purpose. Moth pulls you behind a stack of crates, her eyes wide with fear at the sight of the Legion's strength. Captain Bronn Hale stands on a raised platform, overseeing the laser drill's assault on the ancient door. "He wants what you have," Moth whispers, her voice trembling. The second map fragment feels heavy in your pack, a dangerous beacon. The air smells of ozone and sweat, and the drill's whine is a constant assault on the ears.
+
+[[Create a distraction to slip past the Legion->SkybreakerEntrance-@HasMapFragment2-@MetMoth-@WithMoth]]
+[[Look for another way around->CaveTunnel-@HasMapFragment2-@MetMoth-@WithMoth]]
+
+:: RockSpires-@HasMapFragment2-@MetMoth
+The jagged rock spires provide scant shelter from the biting wind. Moth points to a shallow cave, its entrance littered with old bones and debris. "We can wait out the storm in there," she says, her voice steady despite the howling gale. The second map fragment feels heavy in your pack, a dangerous secret that must be protected. A low rumble echoes through the cave—not the storm. Something else is here.
+
+[[Investigate the source of the noise->DeepCave-@HasMapFragment2-@MetMoth]]
+[[Leave the cave immediately->AshWastes-@HasMapFragment2-@MetMoth]]
+
+:: RockSpires-@HasMapFragment2-@MetMoth-@WithMoth
+The jagged rock spires provide scant shelter from the biting wind. Moth points to a shallow cave, its entrance littered with old bones and debris. "We can wait out the storm in there," she says, her voice steady despite the howling gale. The second map fragment feels heavy in your pack, a dangerous secret that must be protected. A low rumble echoes through the cave—not the storm. Something else is here.
+
+[[Investigate the source of the noise->DeepCave-@HasMapFragment2-@MetMoth-@WithMoth]]
+[[Leave the cave immediately->AshWastes-@HasMapFragment2-@MetMoth-@WithMoth]]
+
+:: ScavengerHab-@MetLyra
+The rusted hab-unit is dark and silent, its airlock door slightly ajar. You push it open, the hinges groaning in protest. Inside, the air is thick with the smell of ozone and soldered metal. A woman with intricate circuitry tattoos visible on her neck and arms looks up from a workbench cluttered with scavenged tech. Her eyes are sharp, wary. "You're either very brave or very stupid to come here," she says, not moving. "The Union has a price on my head, and the Legion would love my knowledge. So, who are you, and why should I not throw you out into the ash?"
+
+[[Show her the map fragment->ScrapRidge-@MetLyra]]
+[[Leave quickly to avoid trouble->DustMarket]]
+
+:: ScavengerHab-@MetLyra-@MetMoth-@WithMoth
+The rusted hab-unit is dark and silent, its airlock door slightly ajar. You push it open, Moth close behind you. The hinges groan in protest. Inside, the air is thick with the smell of ozone and soldered metal. Lyra looks up from a workbench cluttered with scavenged tech, her sharp eyes taking in both you and the young Nomad. "Moth," she says, her tone flat. "And a wanderer with a map. An interesting combination." She doesn't move, her posture tense. "The Union has a price on my head, and the Legion would love my knowledge. So, why are you here, and why did you bring her?"
+
+[[Show her the map fragment->ScrapRidge-@MetLyra-@MetMoth-@WithMoth]]
+[[Leave quickly to avoid trouble->DustMarket-@MetMoth-@WithMoth]]
+
+:: ScrapRidge-@MetLyra
+Lyra leads you to a high ridge littered with the wreckage of ancient satellites. "The Union thinks I'm a rogue element. They're wrong. I saw the data. Haven-0 is real, but it's a cage as much as a salvation." She points to your fragment. "This is just a location. The other fragments hold the access codes. We need the second one. I know where the Legion is digging."
+
+[[Head for the Legion dig site->LegionOutskirts-@MetLyra]]
+[[Search for the Nomads who might know another way->AshWastes-@MetLyra]]
+
+:: AshWastes-@MetLyra
+The ash wastes stretch out before you, a desolate sea of gray under a bruised purple sky. Lyra stands beside you, her sharp eyes scanning the toxic horizon. "The Legion's dig site is that way," she says, pointing into the haze. "But their patrols are thick. We could try the Nomad paths, if you trust them." The wind howls, whipping stinging particles against your visor. The storm is closing in, its dark tendrils reaching across the plain.
+
+[[Head for the Legion dig site->LegionOutskirts-@MetLyra]]
+[[Search for the Nomad convoy->AshWastes-@MetLyra-@MetMoth]]
+
+:: AshWastes-@MetLyra-@MetMoth
+The ash wastes stretch out before you, a desolate sea of gray under a bruised purple sky. Lyra stands beside you, her sharp eyes scanning the toxic horizon. The wind howls, whipping stinging particles against your visor. The storm is closing in, its dark tendrils reaching across the plain. A low hum cuts through the storm's roar. A Nomad land-train rumbles in the distance, and a familiar skiff peels away from it, speeding toward your position. Moth slides the skiff to a halt, her goggles pushed up on her forehead. She looks from you to Lyra with wide eyes. "Ashwitch? The Elder said you might be out here. The Legion is digging at the old city. We can get you close."
+
+[[Accept Moth's guidance->NomadPath-@MetLyra-@MetMoth-@WithMoth]]
+[[Decline and continue with Lyra alone->LegionOutskirts-@MetLyra]]
+
+:: LegionOutskirts-@MetLyra
+The Legion's outer perimeter is a harsh landscape of trenches, watchtowers, and barbed wire. Lyra scans the defenses with a technomancer's eye, her expression grim. "Their patrols are thick near the main gate," she says, "but their sensor net has a blind spot we can use if we're careful." The main dig site is a hive of activity in the distance, the laser drill a constant, whining presence. The path forward requires stealth and precision.
+
+[[Sneak through the sensor blind spot->LegionTrenches-@MetLyra]]
+[[Create a diversion to cover your approach->LegionOutskirtsDistraction-@MetLyra]]
+
+:: LegionOutskirtsDistraction-@MetLyra
+You hurl a rock at a distant fuel drum, creating a loud clang that echoes across the barren landscape. A patrol immediately changes course to investigate the noise, their shouts and bootsteps moving away from your position. Lyra nods in approval. "Quick thinking. Their focus is diverted. Let's move." The gap in their coverage is brief, but it is enough. The path toward the main dig site is clear for a moment.
+
+[[Move toward the dig site->LegionDrillSite-@MetLyra]]
+
+::LegionDrillSite-@MetLyra
+The Legion drill site is a cacophony of noise and purpose. Lyra pulls you behind a stack of crates, her eyes scanning the operation. Captain Bronn Hale stands on a raised platform, overseeing the laser drill's assault on the ancient door. "He seeks the core," Lyra whispers. "His ambition will tear this place apart. We need to get past him." The air smells of ozone and sweat, and the drill's whine is a constant assault on the ears.
+
+[[Create a distraction to slip past the Legion->SkybreakerEntrance-@MetLyra]]
+[[Look for another way around->CaveTunnel-@MetLyra]]
+
+:: CaveTunnel-@MetLyra
+You find a narrow fissure bypassing the main cavern. It is a tight, dangerous climb down into darkness. Lyra follows close behind, her movements sure and silent. You emerge into a silent, dusty corridor lined with dead light panels. This is clearly part of the old facility. The sounds of the Legion are faint and far above. Lyra brushes dust from her jacket, her eyes scanning the dark hallway ahead. "This is part of the old maintenance network. It should lead us deeper, away from Hale's brutes."
+
+[[Explore the dark corridor->SkybreakerSublevel1-@MetLyra]]
+
+:: LegionTrenches-@MetLyra
+The trenches are a maze of packed earth and reinforced plasteel, reeking of sweat and ozone. Lyra moves with silent purpose, her eyes scanning for tech-signatures and patrol patterns. The sounds of the main drill site are muffled here, replaced by the distant chatter of soldiers and the hum of generators. A narrow service tunnel yawns open in the trench wall ahead, offering a potential route deeper into the facility, bypassing the main entrance and the Legion's heavy presence.
+
+[[Enter the service tunnel->SkybreakerSublevel1-@MetLyra]]
+[[Climb out of the trenches toward the drill site->LegionDrillSite-@MetLyra]]
+
+:: NomadPath-@MetLyra-@MetMoth-@WithMoth
+Moth guides you and Lyra along a hidden path through the ash wastes, a route known only to the Nomads. The land-train rumbles in the distance, a decoy to draw Legion patrols away. The path leads through a narrow canyon where the ash falls more lightly, the walls offering shelter from the worst of the wind. Moth points ahead. "The Legion's dig site is just beyond that ridge. We can't take the land-train closer without being seen. From here, you go on foot." She looks at Lyra with a mix of respect and caution. "The Ashwitch knows the way in from here."
+
+[[Continue toward the Legion dig site->LegionOutskirts-@MetLyra-@MetMoth-@WithMoth]]
+[[Ask Moth to guide you further->LegionOutskirts-@MetLyra-@MetMoth-@WithMoth]]
+
+:: LegionOutskirts-@MetLyra-@MetMoth-@WithMoth
+The Legion's outer perimeter is a harsh landscape of trenches, watchtowers, and barbed wire. Lyra scans the defenses with a technomancer's eye, while Moth points out the Nomad smuggling routes. "Their patrols are thick near the main gate," Lyra says, "but their sensor net has a blind spot we can use." Moth nods in agreement, her hand resting on the hilt of her knife. The main dig site is a hive of activity in the distance, the laser drill a constant, whining presence. The path forward requires stealth and precision.
+
+[[Sneak through the sensor blind spot->LegionTrenches-@MetLyra-@MetMoth-@WithMoth]]
+[[Create a diversion to cover your approach->LegionOutskirtsDistraction-@MetLyra-@MetMoth-@WithMoth]]

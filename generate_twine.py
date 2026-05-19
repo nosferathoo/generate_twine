@@ -41,38 +41,40 @@ HEADERS (CRITICAL):
 - Do NOT output ANY free text or links before the first "::" header.
 
 PASSAGE NAMES (LOCATION + STATE TOKENS):
-- Form:  LocationName[-Token1-Token2-...]
+- Form:  LocationName[-@Token1-@Token2-...]
 - LocationName:
   - First chunk (before first '-'), e.g. SkybreakerSublevel2, RelayStationCorridor, CityGateNight.
   - MUST NOT contain '-' or '_'.
   - Describes where/when this panel happens.
 
 - State tokens (after first '-'):
+  - EVERY state token MUST be prefixed with '@', e.g. @WithLyra, @HasKeycard, @JoinedFactionA.
+  - The '@' prefix marks a token as state (not part of the location name).
   - Encode ONLY meaningful facts about characters, items, factions, etc.
   - Use short, clear flags, for example:
-    - MetCharacterA, WithCharacterA, LostCharacterA, LeftCharacterABehind
-    - HasItemKeycard, LostItemKeycard, LeftItemKeycardBehind
-    - JoinedFactionA, JoinedFactionB, BetrayedFactionA, NeutralFaction
+    - @MetCharacterA, @WithCharacterA, @LostCharacterA, @LeftCharacterABehind
+    - @HasItemKeycard, @LostItemKeycard, @LeftItemKeycardBehind
+    - @JoinedFactionA, @JoinedFactionB, @BetrayedFactionA, @NeutralFaction
 
 - ABSENCE OF A TOKEN = default:
-  - If there is NO token like WithCharacterX or MetCharacterX, then the player
+  - If there is NO token like @WithCharacterX or @MetCharacterX, then the player
     has NOT met that character and is NOT accompanied by them.
-  - If there is NO token like HasItemSomething, then the player does NOT carry
+  - If there is NO token like @HasItemSomething, then the player does NOT carry
     that item.
   - Do NOT create negation tokens for the default state.
 
 - FORBIDDEN / USELESS TOKENS (NEVER USE AS STATE TOKENS):
-  - Tokens that only mean "nothing" or "alone" without adding information, e.g.:
-    Alone, Solo, ByYourself, Single, NoCompanion, NoCompanions,
-    EmptyInventory, NoItems, Default, Normal, Generic, None, Nothing, Standard.
+  - Tokens that only mean “nothing” or “alone” without adding information, e.g.:
+    @Alone, @Solo, @ByYourself, @Single, @NoCompanion, @NoCompanions,
+    @EmptyInventory, @NoItems, @Default, @Normal, @Generic, @None, @Nothing, @Standard.
   - Tokens that are generic negations of items or characters, e.g.:
-    NoItem, NoItemA, NoWeapon, NoKey, WithoutItem, WithoutKey,
-    WithoutCharacter, WithoutCompanion, WithoutAlly, WithoutX.
+    @NoItem, @NoItemA, @NoWeapon, @NoKey, @WithoutItem, @WithoutKey,
+    @WithoutCharacter, @WithoutCompanion, @WithoutAlly, @WithoutX.
   - Do NOT encode “being alone” or “not having something” using tokens like
-    Alone, NoItemX, WithoutCharacterX, or similar.
-  - If the player is alone, just omit WithCharacterX / MetCharacterX tokens.
-  - If the player lacks an item, just omit HasItemX and only add explicit
-    negative tokens in concrete, important situations (LostItemX, LeftItemXBehind).
+    @Alone, @NoItemX, @WithoutCharacterX, or similar.
+  - If the player is alone, just omit @WithCharacterX / @MetCharacterX tokens.
+  - If the player lacks an item, just omit @HasItemX and only add explicit
+    negative tokens in concrete, important situations (@LostItemX, @LeftItemXBehind).
 
 STATE TOKEN CONSERVATION (CRITICAL, GENERALIZED):
 - Treat state tokens as a CONSERVED STATE between passages.
@@ -81,20 +83,20 @@ STATE TOKEN CONSERVATION (CRITICAL, GENERALIZED):
   - Do NOT “forget” tokens for characters/items/factions unless the choice explicitly changes them.
 
 - Persistent token families (examples):
-  - Characters: MetX persists forever once gained; WithX persists until explicitly separated; LostX/LeftXBehind persists once applied.
-  - Items: HasItemX persists until explicitly lost/surrendered; LostItemX/LeftItemXBehind persists once applied.
-  - Factions: JoinedFactionX/NeutralFaction persists until explicitly changed; BetrayedFactionX persists once applied.
+  - Characters: @MetX persists forever once gained; @WithX persists until explicitly separated; @LostX/@LeftXBehind persists once applied.
+  - Items: @HasItemX persists until explicitly lost/surrendered; @LostItemX/@LeftItemXBehind persists once applied.
+  - Factions: @JoinedFactionX/@NeutralFaction persists until explicitly changed; @BetrayedFactionX persists once applied.
 
 - Allowed token changes ONLY if the choice narrative justifies it:
-  - Meeting a character: add MetX (and optionally WithX if they join right now).
-  - Joining / leaving / losing a companion: add/remove WithX only when the text shows it.
-  - Obtaining an item: add HasItemX only after obstacles/choice.
-  - Losing/surrendering/leaving an item: remove HasItemX AND add LostItemX or LeftItemXBehind (choose the appropriate one).
-  - Changing allegiance: swap faction tokens only when the text shows the change (e.g., JoinedFactionA -> BetrayedFactionA + JoinedFactionB).
+  - Meeting a character: add @MetX (and optionally @WithX if they join right now).
+  - Joining / leaving / losing a companion: add/remove @WithX only when the text shows it.
+  - Obtaining an item: add @HasItemX only after obstacles/choice.
+  - Losing/surrendering/leaving an item: remove @HasItemX AND add @LostItemX or @LeftItemXBehind (choose the appropriate one).
+  - Changing allegiance: swap faction tokens only when the text shows the change (e.g., @JoinedFactionA -> @BetrayedFactionA + @JoinedFactionB).
 
 - Never drop tokens “accidentally”:
-  - If S contains MetLyra, then T must also contain MetLyra unless the player literally forgets/gets amnesia (avoid).
-  - If S contains HasMapFragment, do NOT link to a target that lacks HasMapFragment unless the choice is surrender/lose/leave it.
+  - If S contains @MetLyra, then T must also contain @MetLyra unless the player literally forgets/gets amnesia (avoid).
+  - If S contains @HasMapFragment, do NOT link to a target that lacks @HasMapFragment unless the choice is surrender/lose/leave it.
 
 PASSAGE = COMIC PANEL:
 - One passage = one clear panel:
@@ -126,13 +128,13 @@ START / PROLOGUE (CRITICAL):
 
 CHARACTER INTRODUCTION (CRITICAL):
 - A character name MUST NOT appear in passage text unless:
-  (A) the passage name contains MetCharacterName OR WithCharacterName, OR
-  (B) the character was already introduced earlier in the story via a passage whose name contains MetCharacterName.
-- The FIRST time a character appears by name, it MUST happen in a dedicated “meeting” passage whose name includes MetCharacterName.
+  (A) the passage name contains @MetCharacterName OR @WithCharacterName, OR
+  (B) the character was already introduced earlier in the story via a passage whose name contains @MetCharacterName.
+- The FIRST time a character appears by name, it MUST happen in a dedicated “meeting” passage whose name includes @MetCharacterName.
 - In that first meeting passage, the text MUST clearly show how/why you meet them (not “they’re here already”).
 - After the meeting:
-  - Use WithCharacterName ONLY if the character is physically accompanying the player.
-  - If MetCharacterName is present but WithCharacterName is absent, the character may be known but not present.
+  - Use @WithCharacterName ONLY if the character is physically accompanying the player.
+  - If @MetCharacterName is present but @WithCharacterName is absent, the character may be known but not present.
 - Never “teleport” characters into scenes: if a passage implies they arrive, create an intermediate passage showing the arrival/encounter.
 
 ITEMS / GOALS:
@@ -198,10 +200,113 @@ Description:
 """.strip()
 
 
-def build_fix_prompt(description: str, existing_twee: str, missing_passages, min_passages: int) -> str:
-    missing_list = "\n".join(f"- {m}" for m in missing_passages)
+def build_narrative_instructions(min_passages: int) -> str:
+    """
+    Tier 2: compact instructions for missing-passage generation.
+    Drops comic-panel philosophy, prologue/StoryStart rules, and item-pacing
+    detail — keeps everything needed to write syntactically and narratively
+    correct new passages.
+    """
     return f"""
-{build_common_instructions(min_passages)}
+You are an expert Twine/Twee interactive fiction author.
+
+GLOBAL:
+- Output ONLY valid Twee code (no comments, no markdown).
+- Story language = description language.
+- NO variables, NO macros, NO <<if>>, NO <<set>>, NO scripting.
+- Narrative state = ONLY passage names + link graph.
+- Story must have at least {min_passages} passages.
+
+HEADERS:
+- EVERY passage MUST start with: :: PassageName
+- First non-empty output line MUST be a :: header.
+- Do NOT output bare passage names without ::.
+
+PASSAGE NAMES:
+- Form: LocationName[-@Token1-@Token2-...]
+- LocationName: no hyphens, no underscores.
+- State tokens prefixed with @, e.g. @MetLyra, @WithLyra, @HasKeycard, @JoinedFactionA.
+- Absence of @Token = default/negative state. No negation tokens (@NoX, @WithoutX, @Alone, etc.).
+
+TOKEN CONSERVATION:
+- When passage S links to T, T MUST carry ALL @tokens from S unless the narrative explicitly changes them.
+- @MetX persists forever once gained.
+- @WithX persists until the companion is explicitly separated.
+- @HasItemX persists until explicitly lost; then remove it and add @LostItemX or @LeftItemXBehind.
+- Never drop tokens "accidentally".
+
+CHARACTER INTRODUCTION:
+- A character name MUST NOT appear in text unless the passage name contains @MetCharacterName or @WithCharacterName, or that character was introduced in an earlier passage with @MetCharacterName.
+- First meeting MUST be in a dedicated passage whose name includes @MetCharacterName.
+- Use @WithCharacterName ONLY when the character is physically present.
+
+PASSAGE CONTENT:
+- Every passage MUST have at least one line of descriptive text BEFORE any links.
+- A passage MUST NOT consist only of links.
+
+LINKS:
+- Format: [[Text->PassageName]] only. No spaces around ->.
+- Each link on its own line. Descriptive text before links.
+- All link targets must exist as passages.
+- Never use [ or ] outside of links.
+
+ENDINGS:
+- Ending passage names start with: Ending-
+- Ending passages: no outgoing links, no [ or ] in body.
+
+GRAPH RULES:
+- No trap cycles (loops the player cannot escape).
+- Every non-ending passage must be able to reach an Ending-.
+- No non-ending dead-ends.
+
+CONSISTENCY:
+- Passage text must match its @tokens and all routes leading to it.
+- Do not mention characters/items not guaranteed by @tokens.
+""".strip()
+
+
+def build_structural_instructions(min_passages: int) -> str:
+    """
+    Tier 3: minimal instructions for structural patch calls (cycles, dead-ends,
+    asymmetries). The LLM is only editing a few specific passages, not authoring
+    new narrative, so only syntax, token, and graph rules are needed.
+    """
+    return """
+You are editing specific passages in a Twine/Twee interactive fiction story.
+
+SYNTAX:
+- Every passage header: :: PassageName (on its own line)
+- Links: [[Descriptive text->PassageName]] only. No spaces around ->.
+- Each link on its own line. Descriptive text must appear before any links.
+- No macros, no variables, no <<if>>, no <<set>>.
+- Never use [ or ] outside of links.
+
+PASSAGE NAMES:
+- Form: LocationName[-@Token1-@Token2-...]
+- LocationName: no hyphens, no underscores.
+- State tokens prefixed with @, e.g. @WithLyra, @HasKeycard, @JoinedFactionA.
+- Absence of @Token = default/negative state. No negation tokens (@NoX, @WithoutX, @Alone).
+
+TOKEN CONSERVATION:
+- When passage S links to T, T must carry ALL @tokens from S unless the narrative explicitly changes them.
+- Do not drop tokens accidentally when rewriting or renaming passages.
+
+ENDINGS:
+- Ending passage names start with: Ending-
+- Ending passages: no outgoing links, no [ or ] in body.
+
+GRAPH RULES:
+- No trap cycles: every strongly-connected group must have at least one exit toward progress.
+- Every non-ending passage must be able to reach an Ending-.
+- No non-ending dead-ends.
+""".strip()
+
+
+def build_fix_prompt(description: str, existing_twee: str, missing_passages, min_passages: int, compact: bool = False) -> str:
+    missing_list = "\n".join(f"- {m}" for m in missing_passages)
+    instructions = build_narrative_instructions(min_passages) if compact else build_common_instructions(min_passages)
+    return f"""
+{instructions}
 
 Description:
 \"\"\"{description.strip()}\"\"\"
@@ -224,11 +329,11 @@ OUTPUT:
 """.strip()
 
 
-def _patch_instructions(min_passages: int) -> str:
+def _patch_instructions(min_passages: int, compact: bool = False) -> str:
     """
     Wspólny fragment dla wszystkich promptów patchowych.
     """
-    common = build_common_instructions(min_passages)
+    common = build_structural_instructions(min_passages) if compact else build_common_instructions(min_passages)
     return f"""
 {common}
 
@@ -266,8 +371,9 @@ RULES FOR PATCH:
 def build_cycles_fix_prompt(description: str,
                             existing_twee: str,
                             cycles,
-                            min_passages: int) -> str:
-    patch_common = _patch_instructions(min_passages)
+                            min_passages: int,
+                            compact: bool = False) -> str:
+    patch_common = _patch_instructions(min_passages, compact)
 
     cycles_lines = []
     for i, cycle in enumerate(cycles, 1):
@@ -303,8 +409,9 @@ OUTPUT:
 def build_dead_fix_prompt(description: str,
                           existing_twee: str,
                           dead_ends,
-                          min_passages: int) -> str:
-    patch_common = _patch_instructions(min_passages)
+                          min_passages: int,
+                          compact: bool = False) -> str:
+    patch_common = _patch_instructions(min_passages, compact)
 
     dead_block = "\n".join(f"- {name}" for name in dead_ends) if dead_ends else "None"
 
@@ -335,8 +442,9 @@ OUTPUT:
 def build_asym_fix_prompt(description: str,
                           existing_twee: str,
                           asymmetries,
-                          min_passages: int) -> str:
-    patch_common = _patch_instructions(min_passages)
+                          min_passages: int,
+                          compact: bool = False) -> str:
+    patch_common = _patch_instructions(min_passages, compact)
 
     if asymmetries:
         lines = []
@@ -570,18 +678,22 @@ def _tokens_from_name(name: str):
 
     filtered = set()
     for token in raw_state_parts:
+        # strip leading '@' prefix marker before any checks
+        clean = token.lstrip("@")
+        if not clean:
+            continue
         # skip tokens that encode "absence" in a generic way
-        if "Alone" in token:
+        if "Alone" in clean:
             continue
-        if "Solo" in token:
+        if "Solo" in clean:
             continue
-        if token.startswith("Without"):
+        if clean.startswith("Without"):
             continue
         # No + CapitalLetter (e.g. NoItem, NoKey, NoCompanion), but not "Nowhere"
-        if token.startswith("No") and len(token) > 2 and token[2].isupper():
+        if clean.startswith("No") and len(clean) > 2 and clean[2].isupper():
             continue
 
-        filtered.add(token)
+        filtered.add(clean)
 
     return filtered
 
@@ -835,8 +947,8 @@ def request(model: str, prompt: str, print_response: bool = False) -> str:
     return resp
 
 
-def request_missing_passages(model, description, current, missing, min_passages, print_prompt, print_response):
-    prompt = build_fix_prompt(description, current, missing, min_passages)
+def request_missing_passages(model, description, current, missing, min_passages, print_prompt, print_response, compact=False):
+    prompt = build_fix_prompt(description, current, missing, min_passages, compact)
     if print_prompt:
         print(prompt)
         #sys.exit()
@@ -844,8 +956,8 @@ def request_missing_passages(model, description, current, missing, min_passages,
     return request(model, prompt, print_response)
 
 
-def request_cycles_fix(model, description, current, cycles, min_passages, print_prompt, print_response):
-    prompt = build_cycles_fix_prompt(description, current, cycles, min_passages)
+def request_cycles_fix(model, description, current, cycles, min_passages, print_prompt, print_response, compact=False):
+    prompt = build_cycles_fix_prompt(description, current, cycles, min_passages, compact)
     if print_prompt:
         print(prompt)
         #sys.exit()
@@ -853,8 +965,8 @@ def request_cycles_fix(model, description, current, cycles, min_passages, print_
     return request(model, prompt, print_response)
 
 
-def request_dead_fix(model, description, current, dead, min_passages, print_prompt, print_response):
-    prompt = build_dead_fix_prompt(description, current, dead, min_passages)
+def request_dead_fix(model, description, current, dead, min_passages, print_prompt, print_response, compact=False):
+    prompt = build_dead_fix_prompt(description, current, dead, min_passages, compact)
     if print_prompt:
         print(prompt)
         #sys.exit()
@@ -862,8 +974,8 @@ def request_dead_fix(model, description, current, dead, min_passages, print_prom
     return request(model, prompt, print_response)
 
 
-def request_asym_fix(model, description, current, asymmetries, min_passages, print_prompt, print_response):
-    prompt = build_asym_fix_prompt(description, current, asymmetries, min_passages)
+def request_asym_fix(model, description, current, asymmetries, min_passages, print_prompt, print_response, compact=False):
+    prompt = build_asym_fix_prompt(description, current, asymmetries, min_passages, compact)
     if print_prompt:
         print(prompt)
         #sys.exit()
@@ -1000,6 +1112,18 @@ def main():
         default="log.csv",
         help="CSV log file path (default: log.csv)"
     )
+    p.add_argument(
+        "--compact-prompts",
+        action="store_true",
+        help="Use lighter prompts for repair calls: Tier 2 (narrative) for missing passages, "
+             "Tier 3 (structural only) for cycles/dead-ends/asymmetry patches."
+    )
+    p.add_argument(
+        "--one-at-a-time",
+        action="store_true",
+        help="Fix only the first issue per round instead of the full list. "
+             "Produces smaller, more focused LLM calls at the cost of more rounds."
+    )
 
     args = p.parse_args()
 
@@ -1051,21 +1175,10 @@ def main():
             #return
 
         print("\n--- Generating initial story ---", file=sys.stderr)
-        out_chunks = []
-
-        r = requests.post(
-            "http://localhost:11434/api/generate",
-            json={"model": args.model, "prompt": prompt, "stream": False},
-        )
-        try:
-            data = r.json()
-            story = data.get("response", "")
-        except Exception as e:
-            print(f"Initial generation failed: {e}", file=sys.stderr)
+        story = request(args.model, prompt, args.print_response)
+        if not story:
+            print("Initial generation returned nothing.", file=sys.stderr)
             sys.exit(1)
-        if args.print_response:
-            print(story)
-            #return
         with open(args.output, "w", encoding="utf8") as outf:
             outf.write(story)
         current = story
@@ -1119,14 +1232,16 @@ def main():
 
         # 1) Fix: Missing passages (local patch)
         if undefined:
+            fix_targets = undefined[:1] if args.one_at_a_time else undefined
             fix = request_missing_passages(
                 args.model,
                 description,
                 current,
-                undefined,
+                fix_targets,
                 args.min_passages,
                 args.print_prompt,
                 args.print_response,
+                args.compact_prompts,
             )
             if not fix.strip():
                 print("Missing-passages fix returned nothing.", file=sys.stderr)
@@ -1135,7 +1250,7 @@ def main():
             current = apply_structural_patch(current, fix)
             with open(args.output, "w", encoding="utf8") as outf:
                 outf.write(current)
-                
+
             try:
                 with open(args.output, "w", encoding="utf8") as outf:
                     outf.write(current)
@@ -1148,34 +1263,40 @@ def main():
         # 2) Structural fixes w rozbiciu: najpierw cykle, potem dead-endy, potem asymetrie
         patch = ""
         if cycles:
+            fix_cycles = cycles[:1] if args.one_at_a_time else cycles
             patch = request_cycles_fix(
                 args.model,
                 description,
                 current,
-                cycles,
+                fix_cycles,
                 args.min_passages,
                 args.print_prompt,
-                args.print_response,                
+                args.print_response,
+                args.compact_prompts,
             )
         elif dead:
+            fix_dead = dead[:1] if args.one_at_a_time else dead
             patch = request_dead_fix(
                 args.model,
                 description,
                 current,
-                dead,
+                fix_dead,
                 args.min_passages,
                 args.print_prompt,
-                args.print_response,                
+                args.print_response,
+                args.compact_prompts,
             )
         elif asymmetries:
+            fix_asymmetries = asymmetries[:1] if args.one_at_a_time else asymmetries
             patch = request_asym_fix(
                 args.model,
                 description,
                 current,
-                asymmetries,
+                fix_asymmetries,
                 args.min_passages,
                 args.print_prompt,
-                args.print_response,                
+                args.print_response,
+                args.compact_prompts,
             )
 
         if not patch or not patch.strip():
