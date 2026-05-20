@@ -1,0 +1,39 @@
+STORY ARC AND BRANCHING STRUCTURE
+
+ACT I: The Map Fragment
+The Wanderer escapes raiders during an ash storm and obtains the first map fragment. Encounters Moth or travels alone. Learns that three other fragments exist.
+Branch Points:
+
+Who the Wanderer chooses to trust first: Nomads, Union, Legion, or no one.
+
+Player-selected background influences flavor of choices, but not mechanics.
+
+ACT II: Factions of the Wastes
+The Wanderer enters one of several regions depending on early choices. Lyra is encountered and offers help decrypting the fragment if aided. Faction conflicts escalate.
+Branch Points:
+3. Save or abandon Lyra, which shapes future alliances.
+4. Aid a struggling settlement or refuse, affecting future appearances.
+5. Discover the location of Fragment Two, which may require choosing between multiple leads.
+
+ACT III: The Skybreaker Conflict
+The Wanderer reaches a buried city containing old-world technology. The Steel Legion attacks. Dr. Oren Vale is found in an underground facility and reveals Haven-0 is real.
+Branch Points:
+6. Rescue Vale or allow the Legion to take him.
+7. Confront the Ashen Choir through confrontation, infiltration, or negotiation.
+8. Obtain Fragment Three through one of several possible routes.
+
+ACT IV: Pilgrimage to the Edge
+The Wanderer travels through a dangerous forbidden zone. Companions may argue or betray depending on earlier moral choices. The final fragment is discovered at a ruined GeoCore vault.
+Branch Points:
+9. Choose who leads the final approach toward Haven-0.
+10. Decide moral direction: restore the world, seize control, or destroy the hope entirely.
+
+ACT V: Haven-0
+The Wanderer reaches the hidden arcology. Companions and antagonists converge for final choices and confrontations. The atmosphere purifier could change the world depending on decisions.
+Branch Points:
+11. Decide who enters Haven-0 with the Wanderer.
+12. Decide how to deal with surviving rivals or companions.
+13. Make the final world-defining choice resulting in one of several endings.
+
+SUMMARY
+Ashfall: Roads of Ruin is a post-apocalyptic branching narrative about alliances, betrayals, moral choices, and the search for Haven-0. The gamebook relies entirely on story paths, character choices, and consequences, leading to multiple endings shaped by the Wanderer's decisions.

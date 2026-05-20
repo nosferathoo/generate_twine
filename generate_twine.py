@@ -856,6 +856,72 @@ def analyze_twee(text: str, detect_weak_symmetries: bool = False):
     return passages, link_targets, undefined, graph, endings, cycles, dead_ends, asymmetries
 
 # ============================================================
+#  LOCAL CONTEXT EXTRACTION
+# ============================================================
+
+def extract_token_vocabulary(passages) -> str:
+    """Collect unique @-prefixed state tokens from all passage names."""
+    tokens = set()
+    for name in passages:
+        for part in name.split('-')[1:]:
+            part = part.strip()
+            if part.startswith('@'):
+                tokens.add(part)
+    return ', '.join(sorted(tokens)) if tokens else '(none)'
+
+
+def find_passage_predecessors(twee_text: str, target_names) -> set:
+    """Return existing passage names that have a link to any of target_names."""
+    _, links = parse_passages_and_links(twee_text)
+    target_set = set(target_names)
+    return {src for src, targets in links.items()
+            if any(t in target_set for t in targets)}
+
+
+def extract_local_context(twee_text: str, seed_names, graph: dict, hops: int = 1) -> str:
+    """
+    Return a Twee snippet containing only passages reachable from seed_names
+    within `hops` steps in either direction of the graph.
+    Falls back to the full twee text if no seeds match existing passages.
+    """
+    spans = extract_passage_spans(twee_text)
+    passage_text_order = [(name, h_start, end)
+                          for name, h_start, b_start, end in spans]
+    existing = {name for name, _, _ in passage_text_order}
+
+    reverse = defaultdict(set)
+    for src, targets in graph.items():
+        for tgt in targets:
+            reverse[tgt].add(src)
+
+    visited = set(seed_names) & existing
+    if not visited:
+        return twee_text  # no seeds found — return full story as fallback
+
+    frontier = set(visited)
+    for _ in range(hops):
+        nxt = set()
+        for p in frontier:
+            nxt.update(graph.get(p, []))
+            nxt.update(reverse.get(p, set()))
+        nxt = (nxt & existing) - visited
+        visited |= nxt
+        frontier = nxt
+
+    parts = [twee_text[h_start:end].rstrip('\n')
+             for name, h_start, end in passage_text_order
+             if name in visited]
+    return '\n\n'.join(parts)
+
+
+def local_story_context(twee_text: str, seeds, graph: dict, passages, hops: int = 1) -> str:
+    """Build a context string: relevant passage excerpt + token vocabulary footer."""
+    excerpt = extract_local_context(twee_text, seeds, graph, hops)
+    vocab = extract_token_vocabulary(passages)
+    return f"{excerpt}\n\n[Tokens used in this story: {vocab}]"
+
+
+# ============================================================
 #  APPLYING STRUCTURAL PATCHES
 # ============================================================
 
@@ -1124,8 +1190,32 @@ def main():
         help="Fix only the first issue per round instead of the full list. "
              "Produces smaller, more focused LLM calls at the cost of more rounds."
     )
+    p.add_argument(
+        "--local-context",
+        action="store_true",
+        help="Send only graph-local passage context to repair calls instead of the full story. "
+             "Missing-passage fixes receive predecessor passages; structural patches receive "
+             "the affected subgraph. Reduces prompt size for smaller LLMs."
+    )
+    p.add_argument(
+        "--world-facts",
+        dest="world_facts",
+        default=None,
+        metavar="FILE",
+        help="Short description file (character names, factions, key items) used as the "
+             "description in structural patch calls when --local-context is active. "
+             "If omitted, the full description file is used for all calls."
+    )
 
     args = p.parse_args()
+
+    world_facts = None
+    if args.world_facts:
+        try:
+            world_facts = open(args.world_facts, "r", encoding="utf8").read()
+        except Exception as e:
+            print(f"Cannot read world-facts file '{args.world_facts}': {e}", file=sys.stderr)
+            sys.exit(1)
 
     # Przygotowanie pliku logu
     log_exists = os.path.exists(args.log_path)
@@ -1168,7 +1258,8 @@ def main():
             sys.exit(1)
     else:
         # --- INITIAL GENERATION ---
-        prompt = build_prompt(description, args.min_passages)
+        full_description = (world_facts + "\n\n" + description) if world_facts else description
+        prompt = build_prompt(full_description, args.min_passages)
 
         if args.print_prompt:
             print(prompt)
@@ -1233,10 +1324,15 @@ def main():
         # 1) Fix: Missing passages (local patch)
         if undefined:
             fix_targets = undefined[:1] if args.one_at_a_time else undefined
+            if args.local_context:
+                seeds = find_passage_predecessors(current, fix_targets)
+                story_ctx = local_story_context(current, seeds, graph, passages, hops=0)
+            else:
+                story_ctx = current
             fix = request_missing_passages(
                 args.model,
-                description,
-                current,
+                world_facts or description,
+                story_ctx,
                 fix_targets,
                 args.min_passages,
                 args.print_prompt,
@@ -1264,10 +1360,15 @@ def main():
         patch = ""
         if cycles:
             fix_cycles = cycles[:1] if args.one_at_a_time else cycles
+            if args.local_context:
+                seeds = {p for c in fix_cycles for p in c}
+                story_ctx = local_story_context(current, seeds, graph, passages, hops=1)
+            else:
+                story_ctx = current
             patch = request_cycles_fix(
                 args.model,
-                description,
-                current,
+                world_facts or description,
+                story_ctx,
                 fix_cycles,
                 args.min_passages,
                 args.print_prompt,
@@ -1276,10 +1377,14 @@ def main():
             )
         elif dead:
             fix_dead = dead[:1] if args.one_at_a_time else dead
+            if args.local_context:
+                story_ctx = local_story_context(current, set(fix_dead), graph, passages, hops=1)
+            else:
+                story_ctx = current
             patch = request_dead_fix(
                 args.model,
-                description,
-                current,
+                world_facts or description,
+                story_ctx,
                 fix_dead,
                 args.min_passages,
                 args.print_prompt,
@@ -1288,10 +1393,19 @@ def main():
             )
         elif asymmetries:
             fix_asymmetries = asymmetries[:1] if args.one_at_a_time else asymmetries
+            if args.local_context:
+                seeds = set()
+                for target, probable, suspect in fix_asymmetries:
+                    seeds.add(target)
+                    seeds.update(probable)
+                    seeds.update(suspect)
+                story_ctx = local_story_context(current, seeds, graph, passages, hops=0)
+            else:
+                story_ctx = current
             patch = request_asym_fix(
                 args.model,
-                description,
-                current,
+                world_facts or description,
+                story_ctx,
                 fix_asymmetries,
                 args.min_passages,
                 args.print_prompt,
