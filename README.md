@@ -11,8 +11,6 @@
 This repository contains a research-oriented framework for **automated generation, structural analysis, and iterative repair** of interactive fiction (IF) graphs using **Large Language Models (LLMs)**.  
 The system produces complete branching narratives in the **Twine/Twee** format and fixes structural inconsistencies through a hybrid method combining LLM rewriting with graph-theoretic validation.
 
-A full scientific publication describing this method will be released soon.
-
 ---
 
 ## Citation
@@ -57,19 +55,18 @@ Czestochowa, Poland
 
 This project implements:
 
-- **LLM-based generation** of full Twine/Twee stories.
+- **LLM-based generation** of full Twine/Twee stories with state encoded in passage names as `@token` flags — no scripting variables.
 - **Automatic narrative-graph analysis**, detecting:
-    - missing passages,
-    - trap cycles (cycles without exits),
-    - non-ending dead-end states,
-    - naming-based state asymmetries,
-    - optional symmetry analysis.
-- **Iterative repair loop**, where:
-    - the LLM generates missing passages,
-    - or produces minimal structural patches fixing cycles, dead-ends, or asymmetry,
-    - until the narrative becomes structurally sound.
-- **CSV structural logging**, enabling scientific analysis of the convergence process.
+  - missing passages (broken links),
+  - trap cycles (SCCs with no exit),
+  - non-ending dead-end states,
+  - naming-based state asymmetries (cross-branch inconsistencies),
+  - optional symmetry analysis.
+- **Iterative repair loop** with fixed priority: missing passages → cycles → dead-ends → asymmetries. Repairs are applied one class per round until the graph is structurally sound.
+- **Self-generated token vocabulary** (`StoryVocabulary` passage): the LLM defines its own state tokens at generation time; they are injected into all subsequent repair prompts.
+- **CSV structural logging** for scientific analysis of the convergence process.
 - **Import-ready `.twee` output**, compatible with the Twine editor.
+- **Narrative consistency checking** via `walk_narrative.py`: DFS walk of every link with a rolling LLM-maintained story summary, flagging continuity errors.
 
 ---
 
@@ -114,83 +111,124 @@ ollama serve
 
 ---
 
-## Usage Examples
-### Basic story generation
+## Usage — Story Generation (`generate_twine.py`)
+
+### Basic generation
 
 ```bash
 python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt -o output.twee
 ```
 
-### Continue mode (skip initial generation)
+### Split description files
+
+World facts and story arc can be provided as separate files:
+
+```bash
+python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt \
+  --world-facts world_facts.txt --story-arc story_arc.txt -o output.twee
+```
+
+### Continue mode (skip initial generation, repair only)
 
 ```bash
 python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt --continue
 ```
 
-### Increase number of repair rounds
+### Increase repair rounds
 
 ```bash
-python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt --max-fix-rounds 10
+python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt --max-fix-rounds 20
 ```
 
-### Debug mode — print the prompt
+### Verbose per-round logging
+
+Saves each round's prompt, LLM response, current story state, and structural report to a `logs/` folder:
 
 ```bash
-python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt --print-prompt
+python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt --verbose-logs
+python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt --verbose-logs --logs-dir my_logs/
 ```
 
-Prints the generated prompt(s) to stdout (useful for logging or prompt audits). The script still continues with generation/repair unless you stop it.
+### Show symmetry analysis
 
-### Debug mode — print raw LLM responses
+Symmetry reporting is hidden by default. Enable with:
 
 ```bash
-python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt --print-response
+python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt --show-symmetries
 ```
 
-Prints the raw response returned by Ollama for the initial generation and any subsequent fix requests, while still writing the resulting `.twee` file(s).
+### Debug — print prompts and/or raw LLM responses
 
-### Optional analysis — detect weak symmetries
+```bash
+python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt --print-prompt --print-response
+```
+
+### Detect weak symmetries
 
 ```bash
 python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt --detect-weak-symmetries
 ```
 
-Enables additional asymmetry checks that flag targets whose incoming sources all share at least one state token that the target name does not include (excluding `Ending-` passages).
+---
+
+## Usage — Narrative Consistency Checking (`walk_narrative.py`)
+
+`walk_narrative.py` performs a DFS walk of every link in a generated story, checking each step for narrative consistency using a local LLM.
+
+The LLM maintains a **rolling one-paragraph summary** of the story so far. At each step it receives: the current summary, the current passage, the chosen link, and the next passage. It responds with `OK` or `ISSUE: <description>` and updates the summary.
+
+### Basic usage
+
+```bash
+python3 walk_narrative.py deepseek-v3.1:671b-cloud output.twee
+```
+
+### Collect all issues (instead of stopping at the first)
+
+```bash
+python3 walk_narrative.py deepseek-v3.1:671b-cloud output.twee --collect-all
+```
+
+### Specify output report file
+
+```bash
+python3 walk_narrative.py deepseek-v3.1:671b-cloud output.twee --output report.txt
+```
+
+### Debug — print prompts and/or responses
+
+```bash
+python3 walk_narrative.py deepseek-v3.1:671b-cloud output.twee --print-prompt --print-response
+```
 
 ---
 
-## Help / Command-Line Arguments
+## Description Files
 
-Show help:
-
-```bash
-python3 generate_twine.py --help
-```
-
-or:
-
-```bash
-python3 generate_twine.py -h
-```
+| File | Purpose |
+|---|---|
+| `gamebook_description.txt` | Full 5-act story brief used in paper experiments ("Ashfall: Roads of Ruin") |
+| `gamebook_description_3act.txt` | Simplified 3-act variant (2 fragments, 2 factions, 3 characters) — converges reliably |
+| `gamebook_description_medium.txt` | Medium-length scenario variant |
+| `gamebook_description_minimal.txt` | Minimal scenario for quick tests |
+| `world_facts.txt` | World overview, characters, factions — for use with `--world-facts` |
+| `story_arc.txt` | Act-by-act structure with branch points — for use with `--story-arc` |
 
 ---
 
 ## Output Files
 
 ### `output.twee`
-Final story in valid Twee format.  
-Can be imported and tested using:  
-https://twinery.org
+Final story in valid Twee format. Can be imported and tested at https://twinery.org
 
 ### `log.csv`
-A round-by-round structural report including counts of:
-- passages
-- links
-- missing passages
-- endings
-- cycles
-- dead-end passages
-- asymmetries
+Round-by-round structural metrics: passages, links, missing passages, endings, cycles, dead-ends, asymmetries.
+
+### `logs/` (with `--verbose-logs`)
+Per-round files: `roundNNN_prompt.txt`, `roundNNN_response.txt`, `roundNNN_current.twee`, `roundNNN_log.txt`.
+
+### `narrative_issues.txt`
+Report produced by `walk_narrative.py` listing each detected consistency issue with its full route.
 
 ---
 
@@ -205,4 +243,3 @@ A round-by-round structural report including counts of:
 This research was conducted at the  
 Faculty of Science and Technology,  
 Jan Dlugosz University in Czestochowa.
-
