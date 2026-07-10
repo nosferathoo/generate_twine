@@ -119,9 +119,9 @@ ollama serve
 python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt -o output.twee
 ```
 
-### Split description files
+### Split description files *(experimental)*
 
-World facts and story arc can be provided as separate files:
+> **Warning:** `--world-facts` and `--story-arc` are experimental. Splitting the description into separate files can cause the LLM to treat them as independent sources and introduce cross-file inconsistencies (characters or events referenced in one file that are not established in the other). Use the combined `gamebook_description.txt` for more reliable results.
 
 ```bash
 python3 generate_twine.py deepseek-v3.1:671b-cloud gamebook_description.txt \
